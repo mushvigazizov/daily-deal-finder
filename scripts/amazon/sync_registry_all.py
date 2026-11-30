@@ -69,26 +69,101 @@ def build_unverified_record(product: dict, old: dict | None) -> dict:
     }
 
 
+def _locked_conflicts(product: dict, old: dict | None) -> list[str]:
+    """Widersprüche zwischen einem bereits GESPERRTEN Registry-Eintrag und dem Produktdatensatz."""
+    if not old or old.get("identity_locked") is not True:
+        return []
+    pid = product["id"]
+    issues = []
+    product_locked = (
+        product.get("identity_locked") is True
+        and product.get("verification_status") == "verified"
+        and product.get("active", True) is not False
+    )
+    if not product_locked:
+        issues.append(f"{pid}: Registry ist gesperrt, das Produkt aber nicht (stille Herabstufung nicht erlaubt)")
+        return issues
+    old_asin = str(old.get("verified_asin") or "").strip().upper()
+    new_asin = str(product.get("verified_asin") or "").strip().upper()
+    if old_asin and old_asin != new_asin:
+        issues.append(f"{pid}: ASIN-Konflikt – Registry {old_asin}, Produkt {new_asin}")
+    old_hash = str(old.get("identity_hash") or "").strip()
+    new_hash = str(product.get("identity_hash") or "").strip()
+    if old_hash and old_hash != new_hash:
+        issues.append(f"{pid}: Hash-Konflikt – Registry und Produkt haben verschiedene Identity-Hashes")
+    return issues
+
+
 def plan(products: list[dict], registry: list[dict]):
-    old_by_id = {r["id"]: r for r in registry}
-    new_registry, problems = [], []
+    """Berechnet die neue Registry. Löscht nie einen Eintrag und überschreibt nie eine gesperrte Identität."""
+    old_by_id = {}
+    problems = []
+    for record in registry:
+        rid = record.get("id")
+        if rid in old_by_id:
+            problems.append(f"{rid}: doppelter Registry-Eintrag")
+        old_by_id[rid] = record
+    seen = set()
+    new_registry = []
     for product in products:
         pid = product["id"]
+        if pid in seen:
+            problems.append(f"{pid}: doppelte Produkt-ID in products.json")
+            continue
+        seen.add(pid)
+        old = old_by_id.get(pid)
+        conflicts = _locked_conflicts(product, old)
+        problems.extend(conflicts)
         is_locked = (
             product.get("identity_locked") is True
             and product.get("verification_status") == "verified"
             and product.get("active", True) is not False
         )
+        if conflicts:
+            new_registry.append(old)
+            continue
         if is_locked:
             record = build_locked_record(product)
             result = verify_existing_lock(record)
             if not result.valid:
                 problems.append(f"{pid}: Sperre ungültig – {'; '.join(result.issues)}")
-                record = build_unverified_record(product, old_by_id.get(pid))
+                new_registry.append(old if old else build_unverified_record(product, None))
+                continue
         else:
-            record = build_unverified_record(product, old_by_id.get(pid))
+            record = build_unverified_record(product, old)
         new_registry.append(record)
+    # Einträge ohne Produkt bleiben unverändert erhalten (es wird nie etwas gelöscht).
+    for rid, record in old_by_id.items():
+        if rid not in seen:
+            new_registry.append(record)
     return new_registry, problems
+
+
+def sync(root: Path, write: bool = False):
+    """Gibt (ok, info) zurück. Schreibt nur die Registry-Datei und nur mit write=True – nie products.json."""
+    products_path = root / "data/products.json"
+    registry_path = root / "scripts/importers/asin_import_template.json"
+    payload = json.loads(products_path.read_text(encoding="utf-8"))
+    products = payload["products"] if isinstance(payload, dict) else payload
+    registry = json.loads(registry_path.read_text(encoding="utf-8"))
+    new_registry, problems = plan(products, registry)
+    old_by_id = {r.get("id"): r for r in registry}
+    changed = [r["id"] for r in new_registry if r != old_by_id.get(r["id"])]
+    info = {
+        "products": len(products),
+        "registry_before": len(registry),
+        "registry_after": len(new_registry),
+        "locked": sum(1 for r in new_registry if r.get("identity_locked") is True),
+        "changed": changed,
+        "problems": problems,
+        "written": False,
+    }
+    if problems:
+        return False, info
+    if write and changed:
+        registry_path.write_text(json.dumps(new_registry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        info["written"] = True
+    return True, info
 
 
 def main() -> int:
@@ -96,30 +171,21 @@ def main() -> int:
     parser.add_argument("--write", action="store_true", help="Registry-Datei schreiben (products.json bleibt unberührt).")
     args = parser.parse_args()
 
-    payload = json.loads(PRODUCTS_PATH.read_text(encoding="utf-8"))
-    products = payload["products"] if isinstance(payload, dict) else payload
-    registry = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
-
-    new_registry, problems = plan(products, registry)
-    locked = sum(1 for r in new_registry if r.get("identity_locked") is True)
-    changed = [r["id"] for r in new_registry if r != next((o for o in registry if o["id"] == r["id"]), None)]
-
+    ok, info = sync(ROOT, write=args.write)
     print("=" * 78)
     print("IDENTITY REGISTRY SYNC (products.json wird nicht verändert)")
     print("=" * 78)
-    print(f"Produkte           : {len(products)}")
-    print(f"Registry vorher    : {len(registry)} Einträge")
-    print(f"Registry nachher   : {len(new_registry)} Einträge, davon gesperrt: {locked}")
-    print(f"Geänderte Einträge : {len(changed)}")
-    for p in problems:
+    print(f"Produkte           : {info['products']}")
+    print(f"Registry vorher    : {info['registry_before']} Einträge")
+    print(f"Registry nachher   : {info['registry_after']} Einträge, davon gesperrt: {info['locked']}")
+    print(f"Geänderte Einträge : {len(info['changed'])} {info['changed'][:10]}")
+    for p in info["problems"]:
         print("  PROBLEM:", p)
     print("Modus              :", "WRITE" if args.write else "DRY RUN (nichts geschrieben)")
-
-    if problems:
-        print("Ergebnis           : ABGEBROCHEN – Probleme müssen zuerst geklärt werden.")
+    if not ok:
+        print("Ergebnis           : ABGEBROCHEN – Probleme müssen zuerst geklärt werden. Nichts wurde geschrieben.")
         return 1
-    if args.write:
-        REGISTRY_PATH.write_text(json.dumps(new_registry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if info["written"]:
         print("Registry geschrieben:", REGISTRY_PATH.relative_to(ROOT))
     return 0
 

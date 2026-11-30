@@ -1,6 +1,7 @@
 [build]
   publish = "."
-  command = "echo 'Build triggered' && ls -la"
+  # Sicherheits-Gate + statische Seiten + Sitemap. Schlägt ein Schritt fehl, schlägt der Build fehl und die vorherige Version bleibt live.
+  command = "python3 -m venv /tmp/ddf-venv && /tmp/ddf-venv/bin/pip install --quiet -r requirements-build.txt && /tmp/ddf-venv/bin/python scripts/pipeline_post_add.py --mode netlify"
 
 [[headers]]
   for = "/*"

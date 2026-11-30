@@ -1,0 +1,23 @@
+{
+  "_note": "Dokumentierte Altlasten, die das Gate nicht blockieren sollen. Jeder Eintrag braucht einen Grund. Nach der Behebung Eintrag entfernen.",
+  "known_issues": [
+    {
+      "id": "camp-022",
+      "check": "image",
+      "reason": "Kein bestätigtes Produktbild vorhanden (nur KI-Pinterest-Bild). Eigentümer muss assets/products/camp-022.webp liefern.",
+      "since": "2026-11-30"
+    },
+    {
+      "id": "camp-022",
+      "check": "pinterest-image",
+      "reason": "Pinterest-Feed verweist auf assets/products/camp-022.webp (Datei fehlt, seit 06.09.2026).",
+      "since": "2026-11-30"
+    },
+    {
+      "id": "camp-072",
+      "check": "brand-title",
+      "reason": "Marke Bode, Produktname Sterillium (Sterillium ist ein Bode-Produkt); Titel enthält die Marke nicht wörtlich.",
+      "since": "2026-11-30"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+# Feste, geprüfte Version für den Build (Vorschaubilder). Nur ändern nach Prüfung.
+Pillow==10.4.0

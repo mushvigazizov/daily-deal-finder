@@ -1,0 +1,4 @@
+{
+  "_note": "Ausdrückliche Freigaben des Eigentümers für Änderungen an geschützten Feldern bestehender Produkte (ASIN, Links, Hash). Standard: leer. Format: {\"id\":\"camp-001\",\"field\":\"verified_asin\",\"approved_by\":\"Name\",\"date\":\"JJJJ-MM-TT\",\"reason\":\"...\"}.",
+  "approvals": []
+}

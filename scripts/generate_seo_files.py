@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from datetime import datetime, UTC
+from datetime import datetime, timezone
 from xml.sax.saxutils import escape
 from core.products import load_products
 
@@ -30,7 +30,7 @@ GUIDE_PAGES = sorted(p.name for p in ROOT.glob("ratgeber-*.html"))
 
 
 def iso_now():
-    return datetime.now(UTC).date().isoformat()
+    return datetime.now(timezone.utc).date().isoformat()
 
 
 def is_public(product):
