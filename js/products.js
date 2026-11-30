@@ -166,9 +166,11 @@ function buildLocalizedUrl(path, extraParams = {}) {
 
 
 function buildProductUrl(productId) {
-  return buildLocalizedUrl("/product.html", {
-    id: productId,
-  });
+  // Statische, suchmaschinenfreundliche Produktseite (alte Adresse product.html?id= bleibt erreichbar)
+  const id = encodeURIComponent(productId);
+  return getProductLanguage() === "en"
+    ? `/en/product/${id}/`
+    : `/produkt/${id}/`;
 }
 
 
@@ -576,10 +578,10 @@ function renderProductPage(product) {
   }
 
   const title = escapeHtml(product.title);
-  // Kanonische Adresse = die Adresse, die Pinterest/Sitemap nutzen (Deutsch = ohne lang)
+  // Kanonische Adresse = statische Produktseite (product.html?id= bleibt für Pinterest/alte Links erreichbar)
   const productUrl =
-    `https://daily-deal-finder.com/product.html?id=${encodeURIComponent(product.id)}` +
-    (getProductLanguage() === "en" ? "&lang=en" : "");
+    "https://daily-deal-finder.com" +
+    (getVerifiedAmazonUrl(product) ? buildProductUrl(product.id) : `/product.html?id=${encodeURIComponent(product.id)}`);
 
   // Meta update
   document.title = product.seo_title || product.title;

@@ -42,7 +42,19 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--write",
         action="store_true",
-        help="Apply valid locked identities to products.json. Without this flag the workflow remains read-only.",
+        help="Apply valid locked identities to products.json. Without this flag the workflow remains read-only. Real changes additionally need --confirm-write; existing ASINs/links/IDs are never overwritten automatically.",
+    )
+    parser.add_argument(
+        "--confirm-write",
+        action="store_true",
+        help="Ausdrückliche Freigabe des Eigentümers; nötig, wenn --write tatsächlich Produkte ändern würde.",
+    )
+    parser.add_argument(
+        "--allow-asin-change",
+        action="append",
+        default=[],
+        metavar="ID",
+        help="Erlaubt für genau diese ID das Ändern von ASIN/Link (nur mit --confirm-write).",
     )
     return parser.parse_args()
 
@@ -77,12 +89,12 @@ def main() -> int:
     )
 
     if args.write:
-        steps.append(
-            (
-                "STEP 4 — APPLY LOCKED IDENTITIES",
-                [python, "scripts/amazon/apply_locked_product_identities.py", "--write"],
-            )
-        )
+        write_command = [python, "scripts/amazon/apply_locked_product_identities.py", "--write"]
+        if args.confirm_write:
+            write_command.append("--confirm-write")
+            for product_id in args.allow_asin_change:
+                write_command.extend(["--allow-asin-change", product_id])
+        steps.append(("STEP 4 — APPLY LOCKED IDENTITIES", write_command))
     else:
         steps.append(
             (

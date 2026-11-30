@@ -29,8 +29,15 @@ function getSavedLanguage() {
   return null;
 }
 
+function getFixedLanguage() {
+  // Statische Seiten (z. B. /produkt/camp-001/) legen ihre Sprache selbst fest.
+  const fixed = document.documentElement.dataset.langFixed;
+  return SUPPORTED_LANGUAGES.includes(fixed) ? fixed : null;
+}
+
 function getCurrentLanguage() {
   return (
+    getFixedLanguage() ||
     getLanguageFromUrl() ||
     getSavedLanguage() ||
     DEFAULT_LANGUAGE
@@ -98,6 +105,7 @@ function applyPageMeta(translations, language) {
 
 function updateLanguageLinks(language) {
   document.querySelectorAll("[data-language]").forEach((link) => {
+    if (link.dataset.static === "1") return; // statische Sprachlinks bleiben unverändert
     const linkLanguage = link.dataset.language;
     const url = new URL(window.location.href);
 

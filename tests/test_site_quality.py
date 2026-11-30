@@ -94,7 +94,8 @@ class SitemapTests(unittest.TestCase):
         for p in products():
             if is_public(p):
                 with self.subTest(id=p["id"]):
-                    self.assertIn(f"product.html?id={p['id']}</loc>", self.sitemap)
+                    self.assertIn(f"/produkt/{p['id']}/</loc>", self.sitemap)
+                    self.assertIn(f"/en/product/{p['id']}/</loc>", self.sitemap)
 
     def test_contains_guides_and_policies(self):
         for page in sorted(ROOT.glob("ratgeber-*.html")):
@@ -105,7 +106,7 @@ class SitemapTests(unittest.TestCase):
     def test_no_inactive_product(self):
         for p in products():
             if p.get("active", True) is False:
-                self.assertNotIn(f"id={p['id']}</loc>", self.sitemap)
+                self.assertNotIn(f"/{p['id']}/</loc>", self.sitemap)
 
 
 class HtmlStructureTests(unittest.TestCase):

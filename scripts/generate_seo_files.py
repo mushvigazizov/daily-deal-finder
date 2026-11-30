@@ -55,9 +55,12 @@ def lastmod_of(product):
     return str(product.get("updated_at") or product.get("created_at") or iso_now())[:10]
 
 
-def make_url_entry(loc, priority="0.7", changefreq="weekly", lastmod=None):
+def make_url_entry(loc, priority="0.7", changefreq="weekly", lastmod=None, alternates=None):
+    alt = ""
+    for hreflang, href in (alternates or []):
+        alt += f'\n    <xhtml:link rel="alternate" hreflang="{hreflang}" href="{escape(href)}"/>'
     return f"""  <url>
-    <loc>{escape(SITE_URL + "/" + loc)}</loc>
+    <loc>{escape(SITE_URL + "/" + loc)}</loc>{alt}
     <lastmod>{lastmod or iso_now()}</lastmod>
     <changefreq>{changefreq}</changefreq>
     <priority>{priority}</priority>
@@ -81,15 +84,26 @@ def generate_sitemap():
             make_url_entry(f"category.html?category={slug}", priority="0.7")
         )
 
+    # Statische Produktseiten (DE + EN) mit hreflang-Verweisen; product.html?id= bleibt
+    # erreichbar, ist aber per canonical auf die statische Seite verwiesen.
     for product in products:
-        url = product_url(product)
-        if url:
+        pid = product.get("id")
+        if not pid:
+            continue
+        de = f"produkt/{pid}/"
+        en = f"en/product/{pid}/"
+        alternates = [
+            ("de", f"{SITE_URL}/{de}"),
+            ("en", f"{SITE_URL}/{en}"),
+            ("x-default", f"{SITE_URL}/{de}"),
+        ]
+        for loc in (de, en):
             entries.append(
-                make_url_entry(url, priority="0.8", lastmod=lastmod_of(product))
+                make_url_entry(loc, priority="0.8", lastmod=lastmod_of(product), alternates=alternates)
             )
 
     sitemap = """<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 """ + "\n".join(entries) + """
 </urlset>
 """

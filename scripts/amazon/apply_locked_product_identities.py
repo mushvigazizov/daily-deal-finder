@@ -5,6 +5,7 @@ from copy import deepcopy
 from datetime import datetime, timezone
 import json
 from pathlib import Path
+import re
 import shutil
 import sys
 from typing import Any
@@ -186,6 +187,43 @@ def validate_locked_registry(
     return prepared
 
 
+PROTECTED_LINK_FIELDS = (
+    "amazon_asin",
+    "verified_asin",
+    "verified_amazon_url",
+    "amazon_url",
+)
+
+
+def protected_conflicts(
+    product: dict[str, Any],
+    record: dict[str, Any],
+) -> list[str]:
+    """Findet Fälle, in denen die Registry eine bestehende ASIN/einen Link überschreiben würde."""
+    identity = canonical_identity(record)
+    new_asin = identity["verified_asin"]
+    new_url = identity["verified_amazon_url"]
+    conflicts: list[str] = []
+
+    for field_name in PROTECTED_LINK_FIELDS:
+        current = str(product.get(field_name) or "").strip()
+        if not current:
+            continue
+        # Platzhalter (z. B. Suchlinks "s?k=...") sind keine bestehende ASIN/kein Produktlink
+        # und dürfen durch die erste bestätigte Identität ersetzt werden.
+        is_real_asin = bool(re.fullmatch(r"[A-Za-z0-9]{10}", current))
+        is_product_link = "/dp/" in current
+        if not (is_real_asin or is_product_link):
+            continue
+        expected = new_url if field_name.endswith("url") else new_asin
+        if current.rstrip("/").upper() != expected.rstrip("/").upper():
+            conflicts.append(
+                f"{field_name}: Produkt hat '{current}', Registry würde '{expected}' setzen"
+            )
+
+    return conflicts
+
+
 def apply_identity_to_product(
     product: dict[str, Any],
     record: dict[str, Any],
@@ -239,6 +277,7 @@ def prepare_application(
     registry_payload: Any,
     *,
     applied_at: str,
+    allow_asin_change: frozenset[str] = frozenset(),
 ) -> tuple[Any, list[str], list[str]]:
     updated_payload = deepcopy(products_payload)
     products = extract_products(updated_payload)
@@ -260,6 +299,26 @@ def prepare_application(
 
     changed_ids: list[str] = []
     unchanged_ids: list[str] = []
+    conflict_errors: list[str] = []
+
+    for item in prepared:
+        product_id = item["product_id"]
+        if product_id in allow_asin_change:
+            continue
+        for conflict in protected_conflicts(
+            products_by_id[product_id], item["record"]
+        ):
+            conflict_errors.append(
+                f"{product_id}: GESCHÜTZT – {conflict}"
+            )
+
+    if conflict_errors:
+        raise ApplyLockedIdentityError(
+            "\n".join(conflict_errors)
+            + "\nBestehende ASINs/Affiliate-Links werden nicht automatisch "
+            "überschrieben. Nur mit ausdrücklicher Freigabe: "
+            "--confirm-write --allow-asin-change <ID>."
+        )
 
     for item in prepared:
         product_id = item["product_id"]
@@ -322,6 +381,22 @@ def parse_args() -> argparse.Namespace:
         help="Write approved identity updates to products.json.",
     )
 
+    parser.add_argument(
+        "--confirm-write",
+        action="store_true",
+        help=(
+            "Ausdrückliche Freigabe des Eigentümers. Ohne sie wird nie "
+            "geschrieben, sobald sich Produkte ändern würden."
+        ),
+    )
+    parser.add_argument(
+        "--allow-asin-change",
+        action="append",
+        default=[],
+        metavar="ID",
+        help="Erlaubt für genau diese Produkt-ID das Ändern von ASIN/Link (nur mit --confirm-write).",
+    )
+
     return parser.parse_args()
 
 
@@ -341,6 +416,11 @@ def main() -> int:
                 products_payload,
                 registry_payload,
                 applied_at=applied_at,
+                allow_asin_change=(
+                    frozenset(args.allow_asin_change)
+                    if args.confirm_write
+                    else frozenset()
+                ),
             )
         )
     except ApplyLockedIdentityError as exc:
@@ -379,6 +459,15 @@ def main() -> int:
         print("Write mode        : NO CHANGES")
         print("Products file was not changed.")
         return 0
+
+    if not args.confirm_write:
+        print("Write mode        : REFUSED")
+        print(
+            "Es würden Produkte geändert. Dafür ist die ausdrückliche "
+            "Freigabe des Eigentümers nötig (--confirm-write)."
+        )
+        print("Products file was not changed.")
+        return 2
 
     backup_path = create_backup(PRODUCTS_PATH)
     write_json_atomic(PRODUCTS_PATH, updated_payload)
