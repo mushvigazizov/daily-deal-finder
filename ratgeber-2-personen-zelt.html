@@ -42,27 +42,29 @@
   </style>
 </head>
 <body>
+<a class="skip-link" href="#main" data-i18n="common.skip_to_content">Zum Inhalt springen</a>
   <header class="topbar">
-    <div class="container nav">
-      <a class="brand" href="/">
-        <img src="/assets/logo.png" alt="Daily Deal Finder logo">
-        <span>Daily Deal Finder</span>
-      </a>
-      <nav class="menu">
-        <a href="/">Home</a>
-        <a href="/about.html">About</a>
-        <a href="/privacy.html">Privacy Policy</a>
-        <a href="/terms.html">Terms</a>
-        <a href="/impressum.html">Impressum</a>
-        <a href="/affiliate-disclosure.html">Affiliate</a>
-        <a href="/contact.html">Contact</a>
-      </nav>
+  <div class="container nav">
+    <a class="brand" href="/"><img src="/assets/logo.png" alt="Daily Deal Finder Logo" width="78" height="78"><span>Daily Deal Finder</span></a>
+    <div class="language-switcher" aria-label="Language selector">
+      <a href="?lang=en" data-language="en" hreflang="en">EN</a>
+      <a href="?lang=de" data-language="de" hreflang="de">DE</a>
     </div>
-  </header>
+    <button class="menu-toggle" type="button" aria-controls="site-menu" aria-expanded="false" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
+    <nav class="menu" id="site-menu" aria-label="Hauptmenü">
+      <a href="/" data-i18n="nav.home">Startseite</a>
+      <a href="/#categories" data-i18n="nav.categories">Kategorien</a>
+      <a href="/#ratgeber" data-i18n="nav.guides">Ratgeber</a>
+      <a href="/about.html" data-i18n="nav.about">Über uns</a>
+      <a href="/contact.html" data-i18n="nav.contact">Kontakt</a>
+    </nav>
+  </div>
+</header>
 
-  <main>
+  <main id="main">
     <article class="article">
       <h1>2-Personen-Zelt kaufen: Worauf kommt es wirklich an?</h1>
+      <p class="affiliate-note"><strong>Werbung:</strong> Dieser Artikel enthält Affiliate-Links zu Amazon. Wenn du über diese Links einkaufst, erhalten wir eine kleine Provision – für dich ändert sich der Preis nicht.</p>
       <p class="sub">Ein einfacher Kaufratgeber – mit zwei empfohlenen Modellen im direkten Vergleich.</p>
 
       <p>Ein 2-Personen-Zelt klingt erstmal simpel: zwei Menschen, ein Zelt. In der Praxis entscheiden aber ein paar Details darüber, ob eine Nacht draußen entspannt oder ungemütlich wird. Dieser Ratgeber erklärt die fünf wichtigsten Punkte – ohne Fachchinesisch – und stellt danach zwei sehr unterschiedliche 2-Personen-Zelte gegenüber, damit du das passende für deinen Einsatz findest.</p>
@@ -149,7 +151,8 @@
       </div>
       <div class="disclosure">© 2026 Daily Deal Finder. All rights reserved.</div>
     </div>
-  <p class="amazon-disclosure" data-i18n="footer.amazon_disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
+  <p class="amazon-disclosure" data-i18n="footer.amazon_disclosure">Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.</p>
   </footer>
+  <script src="/js/nav.js" defer></script>
 </body>
 </html>

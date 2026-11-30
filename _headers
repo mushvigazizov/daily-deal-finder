@@ -1,4 +1,12 @@
 /*
   Cache-Control: public, max-age=60
 /assets/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/styles/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/styles.css
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/js/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/data/*
   Cache-Control: public, max-age=60

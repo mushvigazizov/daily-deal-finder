@@ -21,47 +21,51 @@
   <link rel="stylesheet" href="/styles/footer.css" />
 </head>
 <body>
+<a class="skip-link" href="#main" data-i18n="common.skip_to_content">Zum Inhalt springen</a>
 <header class="topbar">
   <div class="container nav">
-    <a class="brand" href="/"><img src="/assets/logo.png" alt="Daily Deal Finder logo"><span>Daily Deal Finder</span></a>
-    <nav class="menu">
-      <a href="/" data-i18n="nav.home">Home</a>
-      <a href="/about.html" data-i18n="nav.about">About</a>
-      <a href="/privacy.html" data-i18n="nav.privacy">Privacy Policy</a>
-      <a href="/terms.html" data-i18n="nav.terms">Terms</a>
-      <a href="/impressum.html" data-i18n="nav.impressum">Impressum</a>
-      <a href="/affiliate-disclosure.html" data-i18n="nav.affiliate">Affiliate</a>
-      <a href="/contact.html" data-i18n="nav.contact">Contact</a>
+    <a class="brand" href="/"><img src="/assets/logo.png" alt="Daily Deal Finder Logo" width="78" height="78"><span>Daily Deal Finder</span></a>
+    <div class="language-switcher" aria-label="Language selector">
+      <a href="?lang=en" data-language="en" hreflang="en">EN</a>
+      <a href="?lang=de" data-language="de" hreflang="de">DE</a>
+    </div>
+    <button class="menu-toggle" type="button" aria-controls="site-menu" aria-expanded="false" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
+    <nav class="menu" id="site-menu" aria-label="Hauptmenü">
+      <a href="/" data-i18n="nav.home">Startseite</a>
+      <a href="/#categories" data-i18n="nav.categories">Kategorien</a>
+      <a href="/#ratgeber" data-i18n="nav.guides">Ratgeber</a>
+      <a href="/about.html" data-i18n="nav.about">Über uns</a>
+      <a href="/contact.html" data-i18n="nav.contact">Kontakt</a>
     </nav>
   </div>
 </header>
 
-<main>
+<main id="main">
   <section class="page-hero">
     <div class="container">
-      <h1 data-i18n="affiliate.title">Affiliate Disclosure</h1>
-      <p data-i18n="affiliate.hero_intro">Transparent information about affiliate links and commissions.</p>
+      <h1 data-i18n="affiliate.title">Affiliate-Hinweis</h1>
+      <p data-i18n="affiliate.hero_intro">Transparente Informationen über Affiliate-Links und Provisionen.</p>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
       <div class="legal">
-        <h2 data-i18n="affiliate.section_1_title">What are affiliate links?</h2>
-        <p data-i18n="affiliate.section_1_body">Some links on this website are affiliate links. If you click on an affiliate link and make a purchase, we may receive a small commission at no additional cost to you.</p>
+        <h2 data-i18n="affiliate.section_1_title">Was sind Affiliate-Links?</h2>
+        <p data-i18n="affiliate.section_1_body">Einige Links auf dieser Website sind Affiliate-Links. Wenn du auf einen Affiliate-Link klickst und einen Kauf tätigst, erhalten wir möglicherweise eine kleine Provision, ohne dass dir zusätzliche Kosten entstehen.</p>
 
-        <h2 data-i18n="affiliate.section_2_title">Amazon Associates Program</h2>
-        <p data-i18n="affiliate.section_2_body1">Daily Deal Finder is a participant in the Amazon EU Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.de.</p>
-        <p data-i18n="affiliate.section_2_body2">As an Amazon Associate, we earn from qualifying purchases. Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates.</p>
+        <h2 data-i18n="affiliate.section_2_title">Amazon-Partnerprogramm</h2>
+        <p data-i18n="affiliate.section_2_body1">Daily Deal Finder nimmt am Amazon EU-Partnerprogramm teil. Dieses Affiliate-Programm ermöglicht es Websites, durch Werbung und Verlinkung auf Amazon.de Werbevergütungen zu verdienen.</p>
+        <p data-i18n="affiliate.section_2_body2">Als Amazon-Partner verdienen wir an qualifizierten Käufen. Amazon und das Amazon-Logo sind Marken von Amazon.com, Inc. oder verbundenen Unternehmen.</p>
 
-        <h2 data-i18n="affiliate.section_3_title">Product Information</h2>
-        <p data-i18n="affiliate.section_3_body">Product prices and availability are subject to change at any time. The information displayed on this website is for informational purposes only. Please verify the current price and availability directly on Amazon.de before making a purchase.</p>
+        <h2 data-i18n="affiliate.section_3_title">Produktinformationen</h2>
+        <p data-i18n="affiliate.section_3_body">Produktpreise und Verfügbarkeit können sich jederzeit ändern. Bitte überprüfe Preis und Verfügbarkeit direkt auf Amazon.de, bevor du einen Kauf tätigst.</p>
 
-        <h2 data-i18n="affiliate.section_4_title">Identification</h2>
-        <p data-i18n="affiliate.section_4_body">Affiliate links are marked with the #Anzeige label on product cards.</p>
+        <h2 data-i18n="affiliate.section_4_title">Kennzeichnung</h2>
+        <p data-i18n="affiliate.section_4_body">Affiliate-Links werden auf Produktkarten mit dem Hinweis #Anzeige gekennzeichnet.</p>
 
-        <h2 data-i18n="affiliate.section_5_title">No Additional Cost</h2>
-        <p data-i18n="affiliate.section_5_body">The price of the product remains the same for you — whether you purchase through an affiliate link or directly on Amazon.</p>
+        <h2 data-i18n="affiliate.section_5_title">Keine zusätzlichen Kosten</h2>
+        <p data-i18n="affiliate.section_5_body">Für dich bleibt der Preis unverändert – unabhängig davon, ob du über unseren Affiliate-Link oder direkt bei Amazon kaufst.</p>
       </div>
     </div>
   </section>
@@ -73,30 +77,31 @@
       <div class="footgrid">
         <div>
           <strong>Daily Deal Finder</strong>
-          <p data-i18n="footer.description">Smart shopping ideas, useful product inspiration, and transparent affiliate recommendations.</p>
+          <p data-i18n="footer.description">Clevere Einkaufsideen, nützliche Produktinspiration und transparente Affiliate-Empfehlungen.</p>
         </div>
         <nav>
 
-        <a href="/about.html" data-i18n="nav.about">About</a>
-        <a href="/contact.html" data-i18n="nav.contact">Contact</a>
-        <a href="/privacy.html" data-i18n="nav.privacy">Privacy Policy</a>
-        <a href="/terms.html" data-i18n="nav.terms">Terms</a>
-        <a href="/affiliate-disclosure.html" data-i18n="footer.affiliate_disclosure">Affiliate Disclosure</a>
-        <a href="/editorial-policy.html" data-i18n="footer.editorial_policy">Editorial Policy</a>
-        <a href="/how-we-select-products.html" data-i18n="footer.selection_policy">How We Select Products</a>
-        <a href="/ai-content-disclosure.html" data-i18n="footer.ai_disclosure">AI & Content Disclosure</a>
-        <a href="/pinterest-integration.html" data-i18n="footer.pinterest_integration">Pinterest Integration</a>
-        <a href="/our-mission.html" data-i18n="footer.mission">Our Mission</a>
+        <a href="/about.html" data-i18n="nav.about">Über uns</a>
+        <a href="/contact.html" data-i18n="nav.contact">Kontakt</a>
+        <a href="/privacy.html" data-i18n="nav.privacy">Datenschutz</a>
+        <a href="/terms.html" data-i18n="nav.terms">Nutzungsbedingungen</a>
+        <a href="/affiliate-disclosure.html" data-i18n="footer.affiliate_disclosure">Affiliate-Hinweis</a>
+        <a href="/editorial-policy.html" data-i18n="footer.editorial_policy">Redaktionelle Richtlinien</a>
+        <a href="/how-we-select-products.html" data-i18n="footer.selection_policy">So wählen wir Produkte aus</a>
+        <a href="/ai-content-disclosure.html" data-i18n="footer.ai_disclosure">KI- und Inhaltshinweis</a>
+        <a href="/pinterest-integration.html" data-i18n="footer.pinterest_integration">Pinterest-Integration</a>
+        <a href="/our-mission.html" data-i18n="footer.mission">Unsere Mission</a>
         <a href="/impressum.html" data-i18n="nav.impressum">Impressum</a>
 
         </nav>
       </div>
-      <div class="disclosure" data-i18n="footer.copyright">© 2026 Daily Deal Finder. All rights reserved.</div>
+      <div class="disclosure" data-i18n="footer.copyright">© 2026 Daily Deal Finder. Alle Rechte vorbehalten.</div>
     </div>
-  <p class="amazon-disclosure" data-i18n="footer.amazon_disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
+  <p class="amazon-disclosure" data-i18n="footer.amazon_disclosure">Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.</p>
   </footer>
 
   <script src="/js/i18n.js" defer></script>
 
+  <script src="/js/nav.js" defer></script>
 </body>
 </html>

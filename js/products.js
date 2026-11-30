@@ -10,6 +10,76 @@ const SUPPORTED_PRODUCT_LANGUAGES = ["de", "en"];
 const DEFAULT_PRODUCT_LANGUAGE = "de";
 
 let UI_TRANSLATIONS = {};
+let BASE_PRODUCTS = null;
+
+const PLACEHOLDER_IMAGE = "/assets/placeholder.svg";
+
+
+function escapeHtml(value) {
+  return String(value === undefined || value === null ? "" : value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+
+// Kart şəkilləri üçün kiçik versiya (assets/products/thumbs/<id>.webp).
+// Thumbnail yoxdursa, img "error" hadisəsi orijinal şəklə qayıdır.
+function getThumbUrl(product) {
+  const image = String((product && product.image) || "");
+  const match = image.match(/^assets\/products\/([^/]+\.webp)$/);
+
+  return match ? `/assets/products/thumbs/${match[1]}` : null;
+}
+
+
+function renderProductImage(product, { eager = false, hideCardOnFail = false } = {}) {
+  const full = product.image ? `/${product.image}` : PLACEHOLDER_IMAGE;
+  const thumb = getThumbUrl(product);
+  const alt = escapeHtml(product.alt_text || product.title);
+
+  return `<img
+    src="${thumb || full}"
+    data-full="${full}"
+    ${hideCardOnFail ? 'data-hide-card-on-fail="1"' : ''}
+    alt="${alt}"
+    width="480"
+    height="720"
+    decoding="async"
+    ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}
+  >`;
+}
+
+
+// Şəkil xətası: 1) thumbnail -> orijinal, 2) orijinal -> placeholder
+document.addEventListener(
+  "error",
+  event => {
+    const img = event.target;
+
+    if (!img || img.tagName !== "IMG" || !img.dataset.full) return;
+
+    if (img.dataset.fallbackStep === "placeholder") return;
+
+    if (img.dataset.fallbackStep !== "full" && img.src.indexOf(img.dataset.full) === -1) {
+      img.dataset.fallbackStep = "full";
+      img.src = img.dataset.full;
+      return;
+    }
+
+    img.dataset.fallbackStep = "placeholder";
+    img.src = PLACEHOLDER_IMAGE;
+
+    // Startseite: Produkte ohne Bild nicht prominent zeigen (bleiben in der Kategorie sichtbar)
+    if (img.dataset.hideCardOnFail) {
+      const card = img.closest(".product-card");
+      if (card) card.hidden = true;
+    }
+  },
+  true
+);
 
 
 async function loadUiTranslations() {
@@ -63,7 +133,13 @@ function getProductLanguage() {
     return urlLanguage;
   }
 
-  const savedLanguage = localStorage.getItem("ddf_language");
+  let savedLanguage = null;
+
+  try {
+    savedLanguage = localStorage.getItem("ddf_language");
+  } catch (error) {
+    savedLanguage = null;
+  }
 
   if (SUPPORTED_PRODUCT_LANGUAGES.includes(savedLanguage)) {
     return savedLanguage;
@@ -185,27 +261,46 @@ async function localizeProduct(product, language) {
 }
 
 
-async function loadProducts() {
+async function loadBaseProducts() {
+  if (BASE_PRODUCTS) return BASE_PRODUCTS;
+
+  const response = await fetch("/data/products.json");
+
+  if (!response.ok) {
+    throw new Error(
+      `Products request failed: ${response.status}`
+    );
+  }
+
+  const data = await response.json();
+  BASE_PRODUCTS = data.products || [];
+
+  return BASE_PRODUCTS;
+}
+
+
+// Performans: yalnız lazım olan məhsulların lokallaşdırılmış məzmunu yüklənir.
+// `selectFn` verilməyibsə, bütün məhsullar yüklənir (köhnə davranış).
+async function loadProducts(selectFn) {
   try {
-    const response = await fetch("/data/products.json");
-
-    if (!response.ok) {
-      throw new Error(
-        `Products request failed: ${response.status}`
-      );
-    }
-
-    const data = await response.json();
-    const baseProducts = data.products || [];
+    const baseProducts = await loadBaseProducts();
     const language = getProductLanguage();
+    const selected =
+      typeof selectFn === "function"
+        ? selectFn(baseProducts)
+        : baseProducts;
 
     PRODUCTS = await Promise.all(
-      baseProducts.map(product =>
+      selected.map(product =>
         localizeProduct(product, language)
       )
     );
 
-    localStorage.setItem("ddf_language", language);
+    try {
+      localStorage.setItem("ddf_language", language);
+    } catch (error) {
+      /* Speicher gesperrt (z. B. privater Modus) – ignorieren */
+    }
     document.documentElement.lang = language;
 
     return PRODUCTS;
@@ -273,6 +368,16 @@ function renderAmazonButton(product, className = "button") {
 
 // ========== ANA SƏHİFƏ ==========
 
+const HOME_PRODUCT_LIMIT = 12;
+
+
+function getCategoryLabel(slug) {
+  const key = String(slug || "").toLowerCase();
+
+  return translateUi(`categories.${key}.title`, key);
+}
+
+
 function renderProductGrid(products, containerId) {
   const container = document.getElementById(containerId);
   const publicProducts = products.filter(
@@ -291,16 +396,18 @@ function renderProductGrid(products, containerId) {
     return;
   }
 
-  container.innerHTML = publicProducts.map(p => {
-    const imgHtml = p.image 
-      ? `<img src="/${p.image}" alt="${p.alt_text || p.title}" loading="lazy">`
-      : `<div class="product-placeholder" aria-label="${p.title}">${p.title}</div>`;
+  container.innerHTML = publicProducts.map((p, index) => {
+    const title = escapeHtml(p.title);
+    const imgHtml = p.image
+      ? renderProductImage(p, { eager: index < 2, hideCardOnFail: true })
+      : `<div class="product-placeholder" aria-label="${title}">${title}</div>`;
     return `
     <article class="product-card">
       <a
           href="${getVerifiedAmazonUrl(p)}"
           target="_blank"
           rel="nofollow sponsored noopener"
+          aria-label="${title}"
         >
           <div class="product-image-wrap">
       ${imgHtml}
@@ -311,15 +418,15 @@ function renderProductGrid(products, containerId) {
     </div>
       </a>
       <div class="info">
-        <span class="category-tag">${p.category || ''}</span>
+        <span class="category-tag">${escapeHtml(getCategoryLabel(p.category))}</span>
         <h3>
             <a
               href="${getVerifiedAmazonUrl(p)}"
               target="_blank"
               rel="nofollow sponsored noopener"
-            >${p.title}</a>
+            >${title}</a>
           </h3>
-        <p>${p.short_description || ''}</p>
+        <p>${escapeHtml(p.short_description || '')}</p>
         ${getVerifiedAmazonUrl(p) ? `
           ${renderAmazonButton(p)}
           <span class="ad-badge">${translateUi(
@@ -341,29 +448,105 @@ function renderProductGrid(products, containerId) {
   `}).join('');
 }
 
+
+// Startseite: zuerst "featured", danach neueste Produkte reihum aus allen
+// Kategorien (damit nicht nur eine Kategorie sichtbar ist).
+function pickHomeProducts(baseProducts) {
+  const publishable = baseProducts.filter(
+    p => p.active !== false && Boolean(getVerifiedAmazonUrl(p))
+  );
+  const featured = publishable.filter(p => p.featured);
+  const rest = publishable
+    .filter(p => !p.featured)
+    .sort((a, b) =>
+      String(b.created_at || "").localeCompare(String(a.created_at || ""))
+    );
+
+  const groups = new Map();
+  rest.forEach(p => {
+    const key = p.category || "other";
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(p);
+  });
+
+  const mixed = [];
+  const queues = [...groups.values()];
+  while (queues.some(queue => queue.length)) {
+    queues.forEach(queue => {
+      if (queue.length) mixed.push(queue.shift());
+    });
+  }
+
+  return featured.concat(mixed).slice(0, HOME_PRODUCT_LIMIT);
+}
+
+
+// Kategorie-Kacheln: leere Kategorien ausblenden, sonst Anzahl anzeigen.
+function updateCategoryCards(baseProducts) {
+  const counts = {};
+  baseProducts.forEach(p => {
+    if (p.active === false || !getVerifiedAmazonUrl(p)) return;
+    const key = String(p.category || "").toLowerCase();
+    counts[key] = (counts[key] || 0) + 1;
+  });
+
+  document.querySelectorAll("[data-category-card]").forEach(card => {
+    const key = card.dataset.categoryCard;
+    const count = counts[key] || 0;
+
+    if (!count) {
+      card.hidden = true;
+      return;
+    }
+
+    const label = card.querySelector(".category-count");
+    if (label) {
+      label.textContent =
+        count === 1
+          ? `1 ${translateUi("common.product_single", "Produkt")}`
+          : `${count} ${translateUi("common.products_count", "Produkte")}`;
+    }
+  });
+}
+
+
 async function initHomePage() {
   await Promise.all([
     loadConfig(),
     loadUiTranslations(),
   ]);
 
-  const products = await loadProducts();
-  const active = products.filter(
-      p =>
-        p.active !== false &&
-        p.featured &&
-        getVerifiedAmazonUrl(p)
-    );
-  renderProductGrid(active, 'product-grid');
+  try {
+    const baseProducts = await loadBaseProducts();
+    updateCategoryCards(baseProducts);
+  } catch (error) {
+    console.warn("Category counts failed", error);
+  }
+
+  const products = await loadProducts(pickHomeProducts);
+  renderProductGrid(products, 'product-grid');
 }
 
 // ========== MƏHSUL SƏHİFƏSİ ==========
 
+function setMetaContent(selector, value) {
+  const element = document.querySelector(selector);
+  if (element && value) element.setAttribute("content", value);
+}
+
+
 function renderProductPage(product) {
   if (!product) {
-    document.getElementById('product-page').innerHTML = '<p>Produkt nicht gefunden.</p>';
+    document.getElementById('product-page').innerHTML =
+      `<p>${translateUi("common.product_not_found", "Produkt nicht gefunden.")}</p>`;
     return;
   }
+
+  const title = escapeHtml(product.title);
+  // Kanonische Adresse = die Adresse, die Pinterest/Sitemap nutzen (Deutsch = ohne lang)
+  const productUrl =
+    `https://daily-deal-finder.com/product.html?id=${encodeURIComponent(product.id)}` +
+    (getProductLanguage() === "en" ? "&lang=en" : "");
 
   // Meta update
   document.title = product.seo_title || product.title;
@@ -371,55 +554,54 @@ function renderProductPage(product) {
   if (metaDesc) metaDesc.content = product.seo_description || product.short_description;
   const canonical = document.querySelector('link[rel="canonical"]');
   if (canonical) {
-    canonical.href =
-      `https://daily-deal-finder.com${buildProductUrl(product.id)}`;
+    canonical.href = productUrl;
   }
 
   // OG update
-  document.querySelector('meta[property="og:title"]')?.setAttribute('content', product.pinterest_title || product.title);
-  document.querySelector('meta[property="og:description"]')?.setAttribute('content', product.pinterest_description || product.short_description);
-  document.querySelector('meta[property="og:image"]')?.setAttribute('content', product.image ? `https://daily-deal-finder.com/${product.image}` : 'https://daily-deal-finder.com/assets/logo.png');
-  document.querySelector('meta[property="og:url"]')?.setAttribute(
-    'content',
-    `https://daily-deal-finder.com${buildProductUrl(product.id)}`
-  );
-  document.querySelector('meta[name="twitter:image"]')?.setAttribute('content', product.image ? `https://daily-deal-finder.com/${product.image}` : 'https://daily-deal-finder.com/assets/logo.png');
+  const ogImage = product.image
+    ? `https://daily-deal-finder.com/${product.image}`
+    : 'https://daily-deal-finder.com/assets/logo.png';
+  setMetaContent('meta[property="og:title"]', product.pinterest_title || product.title);
+  setMetaContent('meta[property="og:description"]', product.pinterest_description || product.short_description);
+  setMetaContent('meta[property="og:image"]', ogImage);
+  setMetaContent('meta[property="og:url"]', productUrl);
+  setMetaContent('meta[name="twitter:image"]', ogImage);
 
   // Page render
   document.getElementById('product-page').innerHTML = `
     <div class="product-hero">
       <section class="product-media-panel">
         <div class="product-main-image-wrap">
-          ${product.image ? `<img src="/${product.image}" alt="${product.alt_text || product.title}" class="product-main-image">` : `<div class="product-placeholder product-placeholder-large">${product.title}</div>`}
-          <span class="ai-visual-badge ai-visual-badge-large">AI Visual</span>
+          ${product.image ? `<img src="/${product.image}" data-full="/${product.image}" alt="${escapeHtml(product.alt_text || product.title)}" class="product-main-image" width="1024" height="1536" decoding="async" fetchpriority="high">` : `<div class="product-placeholder product-placeholder-large">${title}</div>`}
+          <span class="ai-visual-badge ai-visual-badge-large">${translateUi("common.ai_visual", "AI Visual")}</span>
         </div>
       </section>
 
       <section class="product-info-panel">
-        <span class="product-kicker">${product.category || 'Empfohlenes Produkt'}</span>
-        <h1>${product.title}</h1>
-        ${product.brand ? `<p class="product-brand">Marke: ${product.brand}</p>` : ''}
+        <span class="product-kicker">${escapeHtml(product.category ? getCategoryLabel(product.category) : translateUi("common.recommended_product", "Empfohlenes Produkt"))}</span>
+        <h1>${title}</h1>
+        ${product.brand ? `<p class="product-brand">${translateUi("common.brand", "Marke")}: ${escapeHtml(product.brand)}</p>` : ''}
 
         <div class="product-description">
-          <p>${product.long_description || product.short_description || ''}</p>
+          <p>${escapeHtml(product.long_description || product.short_description || '')}</p>
         </div>
 
         ${product.features?.length ? `
         <ul class="features">
-          ${product.features.map(f => `<li>${f}</li>`).join('')}
+          ${product.features.map(f => `<li>${escapeHtml(f)}</li>`).join('')}
         </ul>` : ''}
 
         ${getVerifiedAmazonUrl(product) ? `
           <div class="product-trust-row">
-            <div class="product-trust-item">Amazon.de</div>
-            <div class="product-trust-item">Camping Auswahl</div>
-            <div class="product-trust-item">Affiliate Hinweis</div>
+            <div class="product-trust-item">${translateUi("product.trust_amazon", "Amazon.de")}</div>
+            <div class="product-trust-item">${translateUi("product.trust_selection", "Sorgfältige Auswahl")}</div>
+            <div class="product-trust-item">${translateUi("product.trust_affiliate", "Affiliate-Hinweis")}</div>
           </div>
 
           ${renderAmazonButton(product, "button cta")}
 
-          <p class="price-note">*Preise und Verfügbarkeit können sich ändern. Aktuellen Preis bitte direkt auf Amazon.de prüfen.</p>
-          <p class="disclosure">Als Amazon Associate verdienen wir an qualifizierten Käufen.</p>
+          <p class="price-note">${translateUi("product.price_note", "*Preise und Verfügbarkeit können sich ändern. Aktuellen Preis bitte direkt auf Amazon.de prüfen.")}</p>
+          <p class="disclosure">${translateUi("product.affiliate_disclosure", "Als Amazon Associate verdienen wir an qualifizierten Käufen.")}</p>
         ` : `
           <span class="button disabled amazon-pending-button"
                 aria-disabled="true"
@@ -441,12 +623,9 @@ async function initProductPage() {
     loadUiTranslations(),
   ]);
 
-  const products = await loadProducts();
   const id = new URLSearchParams(window.location.search).get('id');
+  const products = await loadProducts(base => base.filter(p => p.id === id));
   const product = products.find(p => p.id === id);
-
-
-
 
   renderProductPage(product);
 }

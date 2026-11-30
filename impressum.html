@@ -21,26 +21,26 @@
   <link rel="stylesheet" href="/styles/footer.css" />
 </head>
 <body>
+<a class="skip-link" href="#main" data-i18n="common.skip_to_content">Zum Inhalt springen</a>
   <header class="topbar">
-    <div class="container nav">
-      <a class="brand" href="/">
-        <img src="/assets/logo.png" alt="Daily Deal Finder logo">
-        <span>Daily Deal Finder</span>
-      </a>
-
-      <nav class="menu">
-        <a href="/" data-i18n="nav.home">Home</a>
-        <a href="/about.html" data-i18n="nav.about">About</a>
-        <a href="/privacy.html" data-i18n="nav.privacy">Privacy Policy</a>
-        <a href="/terms.html" data-i18n="nav.terms">Terms</a>
-        <a href="/impressum.html" data-i18n="nav.impressum">Impressum</a>
-        <a href="/affiliate-disclosure.html" data-i18n="nav.affiliate">Affiliate</a>
-        <a href="/contact.html" data-i18n="nav.contact">Contact</a>
-      </nav>
+  <div class="container nav">
+    <a class="brand" href="/"><img src="/assets/logo.png" alt="Daily Deal Finder Logo" width="78" height="78"><span>Daily Deal Finder</span></a>
+    <div class="language-switcher" aria-label="Language selector">
+      <a href="?lang=en" data-language="en" hreflang="en">EN</a>
+      <a href="?lang=de" data-language="de" hreflang="de">DE</a>
     </div>
-  </header>
+    <button class="menu-toggle" type="button" aria-controls="site-menu" aria-expanded="false" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
+    <nav class="menu" id="site-menu" aria-label="Hauptmenü">
+      <a href="/" data-i18n="nav.home">Startseite</a>
+      <a href="/#categories" data-i18n="nav.categories">Kategorien</a>
+      <a href="/#ratgeber" data-i18n="nav.guides">Ratgeber</a>
+      <a href="/about.html" data-i18n="nav.about">Über uns</a>
+      <a href="/contact.html" data-i18n="nav.contact">Kontakt</a>
+    </nav>
+  </div>
+</header>
 
-  <main>
+  <main id="main">
     <section class="page-hero">
       <div class="container">
         <h1 data-i18n="impressum.page_title">Impressum</h1>
@@ -61,24 +61,16 @@
           </p>
 
           <h2 data-i18n="impressum.disclaimer_title">Haftungsausschluss</h2>
-          <p data-i18n="impressum.disclaimer_text">
-            Die Inhalte dieser Website werden mit größter Sorgfalt erstellt.
-          </p>
+          <p data-i18n="impressum.disclaimer_text">Die Inhalte dieser Website werden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte kann jedoch keine Gewähr übernommen werden.</p>
 
           <h2 data-i18n="impressum.links_title">Haftung für Links</h2>
-          <p data-i18n="impressum.links_text">
-            Unser Angebot enthält Links zu externen Websites Dritter.
-          </p>
+          <p data-i18n="impressum.links_text">Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber verantwortlich.</p>
 
           <h2 data-i18n="impressum.copyright_title">Urheberrecht</h2>
-          <p data-i18n="impressum.copyright_text">
-            Die Inhalte und Werke auf dieser Website unterliegen dem Urheberrecht.
-          </p>
+          <p data-i18n="impressum.copyright_text">Die durch den Betreiber erstellten Inhalte und Werke auf dieser Website unterliegen dem Urheberrecht. Die Vervielfältigung, Bearbeitung und Verbreitung bedürfen der schriftlichen Zustimmung des Betreibers.</p>
 
           <h2 data-i18n="impressum.amazon_title">Amazon-Partnerprogramm</h2>
-          <p data-i18n="impressum.amazon_text">
-            Als Amazon-Partner verdienen wir an qualifizierten Verkäufen.
-          </p>
+          <p data-i18n="impressum.amazon_text">Als Amazon-Partner verdienen wir an qualifizierten Verkäufen. Amazon und das Amazon-Logo sind Marken von Amazon.com, Inc. oder verbundenen Unternehmen.</p>
         </div>
       </div>
     </section>
@@ -89,33 +81,30 @@
       <div class="footgrid">
         <div>
           <strong>Daily Deal Finder</strong>
-          <p data-i18n="footer.description">
-            Smart shopping ideas, useful product inspiration, and transparent affiliate recommendations.
-          </p>
+          <p data-i18n="footer.description">Clevere Einkaufsideen, nützliche Produktinspiration und transparente Affiliate-Empfehlungen.</p>
         </div>
 
         <nav>
-          <a href="/about.html" data-i18n="nav.about">About</a>
-          <a href="/contact.html" data-i18n="nav.contact">Contact</a>
-          <a href="/privacy.html" data-i18n="nav.privacy">Privacy Policy</a>
-          <a href="/terms.html" data-i18n="nav.terms">Terms</a>
-          <a href="/affiliate-disclosure.html" data-i18n="nav.affiliate_disclosure">Affiliate Disclosure</a>
-          <a href="/editorial-policy.html" data-i18n="nav.editorial_policy">Editorial Policy</a>
-          <a href="/how-we-select-products.html" data-i18n="nav.how_we_select_products">How We Select Products</a>
-          <a href="/ai-content-disclosure.html" data-i18n="nav.ai_content_disclosure">AI &amp; Content Disclosure</a>
-          <a href="/pinterest-integration.html" data-i18n="nav.pinterest_integration">Pinterest Integration</a>
-          <a href="/our-mission.html" data-i18n="nav.our_mission">Our Mission</a>
+          <a href="/about.html" data-i18n="nav.about">Über uns</a>
+          <a href="/contact.html" data-i18n="nav.contact">Kontakt</a>
+          <a href="/privacy.html" data-i18n="nav.privacy">Datenschutz</a>
+          <a href="/terms.html" data-i18n="nav.terms">Nutzungsbedingungen</a>
+          <a href="/affiliate-disclosure.html" data-i18n="nav.affiliate_disclosure">Affiliate-Hinweis</a>
+          <a href="/editorial-policy.html" data-i18n="nav.editorial_policy">Redaktionelle Richtlinien</a>
+          <a href="/how-we-select-products.html" data-i18n="nav.how_we_select_products">So wählen wir Produkte aus</a>
+          <a href="/ai-content-disclosure.html" data-i18n="nav.ai_content_disclosure">KI- und Inhaltshinweis</a>
+          <a href="/pinterest-integration.html" data-i18n="nav.pinterest_integration">Pinterest-Integration</a>
+          <a href="/our-mission.html" data-i18n="nav.our_mission">Unsere Mission</a>
           <a href="/impressum.html" data-i18n="nav.impressum">Impressum</a>
         </nav>
       </div>
 
-      <div class="disclosure" data-i18n="footer.copyright">
-        © 2026 Daily Deal Finder. All rights reserved.
-      </div>
+      <div class="disclosure" data-i18n="footer.copyright">© 2026 Daily Deal Finder. Alle Rechte vorbehalten.</div>
     </div>
-  <p class="amazon-disclosure" data-i18n="footer.amazon_disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
+  <p class="amazon-disclosure" data-i18n="footer.amazon_disclosure">Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.</p>
   </footer>
 
   <script src="/js/i18n.js" defer></script>
+  <script src="/js/nav.js" defer></script>
 </body>
 </html>

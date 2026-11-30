@@ -35,23 +35,23 @@ function getCategoryInfo(slug) {
 }
 
 
-function renderCategoryProducts(products, grid) {
-  // CATEGORY_VERIFIED_AMAZON_V4
-  grid.innerHTML = products.map(product => {
-    const amazonUrl = getVerifiedAmazonUrl(product);
+const CATEGORY_PAGE_SIZE = 24;
 
-    return `
+
+function categoryCardHtml(product, index) {
+  // CATEGORY_VERIFIED_AMAZON_V4
+  const amazonUrl = getVerifiedAmazonUrl(product);
+  const title = escapeHtml(product.title);
+
+  return `
       <article class="product-card">
         <a
           class="product-card-media-link"
           href="${buildProductUrl(product.id)}"
+          aria-label="${title}"
         >
           <div class="product-image-wrap">
-            <img
-              src="/${product.image || "assets/placeholder.svg"}"
-              alt="${product.alt_text || product.title}"
-              loading="lazy"
-            >
+            ${renderProductImage(product, { eager: index < 2 })}
             <span class="ai-visual-badge">${translateUi(
               "common.ai_visual",
               "AI Visual"
@@ -60,13 +60,15 @@ function renderCategoryProducts(products, grid) {
         </a>
 
         <div class="product-card-body">
-          <span class="category-tag">${product.category || ""}</span>
+          <span class="category-tag">${escapeHtml(
+            getCategoryLabel(product.category)
+          )}</span>
 
           <h3>
-            <a href="${buildProductUrl(product.id)}">${product.title}</a>
+            <a href="${buildProductUrl(product.id)}">${title}</a>
           </h3>
 
-          <p>${product.short_description || ""}</p>
+          <p>${escapeHtml(product.short_description || "")}</p>
 
           <div class="product-card-actions">
             ${
@@ -97,8 +99,51 @@ function renderCategoryProducts(products, grid) {
         </div>
       </article>
     `;
-  }).join("");
 }
+
+
+function renderCategoryProducts(products, grid, append = false, offset = 0) {
+  const html = products
+    .map((product, index) => categoryCardHtml(product, offset + index))
+    .join("");
+
+  if (append) {
+    grid.insertAdjacentHTML("beforeend", html);
+  } else {
+    grid.innerHTML = html;
+  }
+}
+
+
+function setCategorySeo(slug, info, hasProducts) {
+  const language = getProductLanguage();
+  const url =
+    `https://daily-deal-finder.com/category.html?category=${encodeURIComponent(slug)}` +
+    (language === "en" ? "&lang=en" : "");
+
+  const canonical = document.querySelector('link[rel="canonical"]');
+  if (canonical) {
+    canonical.href = url;
+  } else {
+    const link = document.createElement("link");
+    link.rel = "canonical";
+    link.href = url;
+    document.head.appendChild(link);
+  }
+
+  setMetaContent('meta[property="og:title"]', `${info.title} | Daily Deal Finder`);
+  setMetaContent('meta[property="og:description"]', info.description);
+  setMetaContent('meta[property="og:url"]', url);
+
+  // Leere Kategorien nicht indexieren (dünner Inhalt)
+  if (!hasProducts && !document.querySelector('meta[name="robots"]')) {
+    const robots = document.createElement("meta");
+    robots.name = "robots";
+    robots.content = "noindex, follow";
+    document.head.appendChild(robots);
+  }
+}
+
 
 async function loadCategoryPage() {
   const slug = getCategorySlug();
@@ -139,12 +184,26 @@ async function loadCategoryPage() {
       descriptionElement.textContent = info.description;
     }
 
-    const products = await loadProducts();
+    const baseProducts = await loadBaseProducts();
 
-    const filtered = products.filter(product =>
-      product.active !== false &&
-      productMatchesCategory(product, slug)
-    );
+    // Geprüfte Produkte zuerst, danach neueste zuerst
+    const filtered = baseProducts
+      .filter(product =>
+        product.active !== false &&
+        productMatchesCategory(product, slug)
+      )
+      .sort((a, b) => {
+        const verifiedDiff =
+          Number(Boolean(getVerifiedAmazonUrl(b))) -
+          Number(Boolean(getVerifiedAmazonUrl(a)));
+
+        return (
+          verifiedDiff ||
+          String(b.created_at || "").localeCompare(String(a.created_at || ""))
+        );
+      });
+
+    setCategorySeo(slug, info, filtered.length > 0);
 
     if (!filtered.length) {
       grid.innerHTML = `
@@ -164,7 +223,32 @@ async function loadCategoryPage() {
       return;
     }
 
-    renderCategoryProducts(filtered, grid);
+    let shown = 0;
+    const moreWrap = document.getElementById("load-more-wrap");
+    const moreButton = document.getElementById("load-more");
+
+    async function showNextPage(append) {
+      const slice = filtered.slice(shown, shown + CATEGORY_PAGE_SIZE);
+      const localized = await loadProducts(() => slice);
+
+      renderCategoryProducts(localized, grid, append, shown);
+      shown += slice.length;
+
+      if (moreWrap) {
+        moreWrap.hidden = shown >= filtered.length;
+      }
+
+      if (moreButton) {
+        moreButton.textContent =
+          `${translateUi("common.show_more", "Mehr anzeigen")} (${filtered.length - shown})`;
+      }
+    }
+
+    if (moreButton) {
+      moreButton.addEventListener("click", () => showNextPage(true));
+    }
+
+    await showNextPage(false);
   } catch (error) {
     console.error("Category page load failed", error);
 

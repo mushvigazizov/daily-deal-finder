@@ -1,5 +1,6 @@
 const SUPPORTED_LANGUAGES = ["de", "en"];
-const DEFAULT_LANGUAGE = "en";
+// Zielmarkt ist Deutschland (amazon.de) – Standardsprache wie in products.js
+const DEFAULT_LANGUAGE = "de";
 
 function getLanguageFromUrl() {
   const params = new URLSearchParams(window.location.search);
@@ -13,7 +14,13 @@ function getLanguageFromUrl() {
 }
 
 function getSavedLanguage() {
-  const saved = localStorage.getItem("ddf_language");
+  let saved = null;
+
+  try {
+    saved = localStorage.getItem("ddf_language");
+  } catch (error) {
+    saved = null;
+  }
 
   if (SUPPORTED_LANGUAGES.includes(saved)) {
     return saved;
@@ -63,6 +70,32 @@ function applyTranslations(translations) {
   });
 }
 
+// Seitentitel/Beschreibung je Sprache (nur Seiten mit data-meta-key, z. B. Startseite)
+function applyPageMeta(translations, language) {
+  const key = document.body && document.body.dataset.metaKey;
+  const meta = key && translations.meta && translations.meta[key];
+
+  if (!meta) return;
+
+  document.title = meta.title;
+
+  [
+    ['meta[name="description"]', meta.description],
+    ['meta[property="og:title"]', meta.title],
+    ['meta[property="og:description"]', meta.description],
+  ].forEach(([selector, value]) => {
+    const element = document.querySelector(selector);
+    if (element && value) element.setAttribute("content", value);
+  });
+
+  const canonical = document.querySelector('link[rel="canonical"]');
+  if (canonical) {
+    const base = `${window.location.origin}${window.location.pathname}`;
+    canonical.href = language === "en" ? `${base}?lang=en` : base;
+  }
+}
+
+
 function updateLanguageLinks(language) {
   document.querySelectorAll("[data-language]").forEach((link) => {
     const linkLanguage = link.dataset.language;
@@ -92,9 +125,14 @@ async function initializeI18n() {
     const translations = await loadTranslations(language);
 
     applyTranslations(translations);
+    applyPageMeta(translations, language);
     updateLanguageLinks(language);
 
-    localStorage.setItem("ddf_language", language);
+    try {
+      localStorage.setItem("ddf_language", language);
+    } catch (error) {
+      /* Speicher gesperrt – ignorieren */
+    }
     document.documentElement.lang = language;
   } catch (error) {
     console.error("Translation initialization failed:", error);

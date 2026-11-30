@@ -12,7 +12,9 @@
     "how_we_select_products": "So wählen wir Produkte aus",
     "ai_content_disclosure": "KI- und Inhaltshinweis",
     "pinterest_integration": "Pinterest-Integration",
-    "our_mission": "Unsere Mission"
+    "our_mission": "Unsere Mission",
+    "categories": "Kategorien",
+    "guides": "Ratgeber"
   },
   "hero": {
     "eyebrow": "KI-gestützte Recherche • Redaktionelle Sorgfalt • Besser einkaufen",
@@ -30,7 +32,11 @@
     "ai_visual": "KI-Visualisierung",
     "advertisement": "#Anzeige",
     "view_on_amazon": "Auf Amazon ansehen",
-    "amazon_link_pending": "Amazon-Link wird geprüft"
+    "amazon_link_pending": "Amazon-Link wird geprüft",
+    "skip_to_content": "Zum Inhalt springen",
+    "products_count": "Produkte",
+    "show_more": "Mehr anzeigen",
+    "product_single": "Produkt"
   },
   "product": {
     "loading": "Produkt wird geladen...",
@@ -81,6 +87,18 @@
     "gifts": {
       "title": "Geschenke",
       "description": "Durchdachte Geschenkideen und nützliche Funde für besondere Anlässe."
+    },
+    "lifestyle": {
+      "title": "Lifestyle",
+      "description": "Alltagsprodukte und praktische Ideen für unterwegs und zu Hause."
+    },
+    "travel": {
+      "title": "Reisen",
+      "description": "Koffer, Trolleys und praktisches Reisegepäck für unterwegs."
+    },
+    "fitness": {
+      "title": "Fitness",
+      "description": "Sportbekleidung und Zubehör für Training, Yoga und Alltag."
     }
   },
   "home": {
@@ -96,8 +114,8 @@
     "mini_lifestyle_description": "Nützliche Ideen für den Alltag",
     "categories_title": "Ausgewählte Kategorien",
     "categories_description": "Ein übersichtlicher Ort für Produktideen, ohne endlos durch Onlineshops scrollen zu müssen.",
-    "products_title": "🏕️ Camping & Outdoor",
-    "products_description": "Sorgfältig ausgewählte Campingausrüstung und praktische Outdoor-Produkte.",
+    "products_title": "Aktuelle Empfehlungen",
+    "products_description": "Sorgfältig ausgewählte Produkte aus unseren Kategorien.",
     "products_loading": "Ausgewählte Produkte werden geladen...",
     "trust_eyebrow": "Warum du uns vertrauen kannst",
     "trust_title": "Klare Empfehlungen statt Informationsflut.",
@@ -108,8 +126,11 @@
     "confidence_disclosure": "Einige Links können uns eine Provision einbringen, ohne dass für dich zusätzliche Kosten entstehen. Wir vertreten weder Amazon noch Pinterest. Alle Marken gehören ihren jeweiligen Eigentümern.",
     "mini_tech_description": "Nützliche Geräte und smarte Technik",
     "mini_gifts_description": "Praktische Geschenkideen für jeden Anlass",
-    "featured_status": "Geprüfte Empfehlungen",
-    "featured_link": "Ausgewählte Produkte ansehen"
+    "featured_status": "Ausgewählte Tipps",
+    "featured_link": "Ausgewählte Produkte ansehen",
+    "mini_camping_description": "Zelte, Schlafen, Kochen",
+    "all_products": "Alle Camping-Produkte ansehen",
+    "guides_title": "Ratgeber & Kaufberatung"
   },
   "footer": {
     "amazon_disclosure": "Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.",
@@ -225,5 +246,11 @@
     "copyright_text": "Die durch den Betreiber erstellten Inhalte und Werke auf dieser Website unterliegen dem Urheberrecht. Die Vervielfältigung, Bearbeitung und Verbreitung bedürfen der schriftlichen Zustimmung des Betreibers.",
     "amazon_title": "Amazon-Partnerprogramm",
     "amazon_text": "Als Amazon-Partner verdienen wir an qualifizierten Verkäufen. Amazon und das Amazon-Logo sind Marken von Amazon.com, Inc. oder verbundenen Unternehmen."
+  },
+  "meta": {
+    "home": {
+      "title": "Daily Deal Finder – Produktempfehlungen für Camping, Haushalt & mehr",
+      "description": "Ausgewählte Amazon-Produkte für Camping, Haushalt, Küche und Technik – mit Kaufberatung und transparenten Affiliate-Hinweisen."
+    }
   }
 }

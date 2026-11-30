@@ -23,30 +23,34 @@
   <link rel="stylesheet" href="/styles/footer.css" />
 </head>
 <body>
+<a class="skip-link" href="#main" data-i18n="common.skip_to_content">Zum Inhalt springen</a>
   <header class="topbar">
-    <div class="container nav">
-      <a class="brand" href="/"><img src="/assets/logo.png" alt="Daily Deal Finder logo"><span>Daily Deal Finder</span></a>
-      <nav class="menu">
-        <a href="/">Home</a>
-        <a href="/about.html">About</a>
-        <a href="/privacy.html" data-i18n="nav.privacy">Privacy Policy</a>
-        <a href="/terms.html">Terms</a>
-        <a href="/impressum.html">Impressum</a>
-        <a href="/affiliate-disclosure.html">Affiliate</a>
-        <a href="/contact.html">Contact</a>
-      </nav>
+  <div class="container nav">
+    <a class="brand" href="/"><img src="/assets/logo.png" alt="Daily Deal Finder Logo" width="78" height="78"><span>Daily Deal Finder</span></a>
+    <div class="language-switcher" aria-label="Language selector">
+      <a href="?lang=en" data-language="en" hreflang="en">EN</a>
+      <a href="?lang=de" data-language="de" hreflang="de">DE</a>
     </div>
-  </header>
-  <main>
-    <section class="page-hero"><div class="container"><h1 data-i18n="privacy.page_title">Privacy Policy</h1><p data-i18n="privacy.updated">Last updated: 15 July 2026</p></div></section>
+    <button class="menu-toggle" type="button" aria-controls="site-menu" aria-expanded="false" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
+    <nav class="menu" id="site-menu" aria-label="Hauptmenü">
+      <a href="/" data-i18n="nav.home">Startseite</a>
+      <a href="/#categories" data-i18n="nav.categories">Kategorien</a>
+      <a href="/#ratgeber" data-i18n="nav.guides">Ratgeber</a>
+      <a href="/about.html" data-i18n="nav.about">Über uns</a>
+      <a href="/contact.html" data-i18n="nav.contact">Kontakt</a>
+    </nav>
+  </div>
+</header>
+  <main id="main">
+    <section class="page-hero"><div class="container"><h1 data-i18n="privacy.page_title">Datenschutzerklärung</h1><p data-i18n="privacy.updated">Zuletzt aktualisiert: Juli 2026</p></div></section>
     <section class="section"><div class="container"><div class="legal">
 
-<h2 data-i18n="privacy.section_1_title">1. Information We Collect</h2>
-<p data-i18n="privacy.section_1_p1">Daily Deal Finder does not require user registration and does not collect personal information through forms on this website. We do not store, collect, or process personal data unless voluntarily provided through email contact.</p>
-<p data-i18n="privacy.section_1_p2">When you contact us via email, we receive your email address and any information you include in your message. This information is used solely to respond to your inquiry and is never shared, sold, or used for marketing purposes.</p>
+<h2 data-i18n="privacy.section_1_title">1. Von uns erfasste Informationen</h2>
+<p data-i18n="privacy.section_1_p1">Daily Deal Finder erfordert keine Benutzerregistrierung und erfasst über Formulare auf dieser Website keine personenbezogenen Daten. Personenbezogene Daten werden nur verarbeitet, wenn sie uns freiwillig per E-Mail mitgeteilt werden.</p>
+<p data-i18n="privacy.section_1_p2">Wenn du uns per E-Mail kontaktierst, erhalten wir deine E-Mail-Adresse und die in der Nachricht enthaltenen Informationen. Diese Daten werden ausschließlich zur Beantwortung deiner Anfrage verwendet und weder verkauft noch für Marketingzwecke genutzt.</p>
 
-<h2 data-i18n="privacy.section_2_title">2. Cookies and Tracking</h2>
-<p data-i18n="privacy.section_2_p1">Daily Deal Finder does not use tracking cookies, analytics cookies, or any cookie-based tracking technology. We do not use Google Analytics, Facebook Pixel, or similar third-party tracking services.</p>
+<h2 data-i18n="privacy.section_2_title">2. Cookies und Tracking</h2>
+<p data-i18n="privacy.section_2_p1">Daily Deal Finder verwendet keine Tracking- oder Analyse-Cookies und keine cookiebasierte Tracking-Technologie. Wir verwenden weder Google Analytics noch Facebook Pixel oder vergleichbare Dienste.</p>
 
 <h2>2a. Browser Storage</h2>
 <p>Daily Deal Finder uses your browser's localStorage to remember your language preference (English or German). No personal data, tracking identifiers, or cookies are stored. This data never leaves your device.</p>
@@ -54,18 +58,18 @@
 <h2>2b. Server Logs</h2>
 <p>Our website is hosted on Netlify, which may automatically collect standard server log information including IP addresses, browser type, access timestamps, and referring pages. This data is used solely for operational purposes such as security monitoring and performance optimization. Server logs are retained according to Netlify's data retention policies.</p>
 
-<h2 data-i18n="privacy.section_3_title">3. Affiliate Links</h2>
-<p data-i18n="privacy.section_3_p1">Some links on this website may be affiliate links, including Amazon Associates links. When you click on an affiliate link and make a purchase, the retailer may place a cookie in your browser to track that the referral came from Daily Deal Finder. We do not have access to or control over these third-party cookies.</p>
+<h2 data-i18n="privacy.section_3_title">3. Affiliate-Links</h2>
+<p data-i18n="privacy.section_3_p1">Einige Links auf dieser Website können Affiliate-Links sein, darunter Links des Amazon-Partnerprogramms. Nach einem Klick und einem Kauf kann der Händler ein Cookie setzen, um die Empfehlung Daily Deal Finder zuzuordnen. Wir haben keinen Zugriff auf diese Cookies und kontrollieren sie nicht.</p>
 
-<h2 data-i18n="privacy.section_4_title">4. Pinterest API Integration</h2>
-<p data-i18n="privacy.section_4_p1">When you choose to connect your Pinterest Business account through Pinterest OAuth, we access only the permissions you explicitly grant. We request only the minimum permissions necessary: reading your public profile and boards, and creating Pins on your behalf when you explicitly initiate that action.</p>
-<p data-i18n="privacy.section_4_p2">We do not and cannot access your Pinterest password. We do not publish, edit, delete, or modify Pinterest content without your explicit action and authorization. We do not access private messages, passwords, payment information, or other sensitive personal data.</p>
+<h2 data-i18n="privacy.section_4_title">4. Pinterest-API-Integration</h2>
+<p data-i18n="privacy.section_4_p1">Wenn du dein Pinterest-Unternehmenskonto über Pinterest OAuth verbindest, greifen wir nur auf ausdrücklich gewährte Berechtigungen zu. Wir fordern nur die notwendigen Rechte an: Zugriff auf dein öffentliches Profil und deine Pinnwände sowie die Erstellung von Pins, wenn du dies ausdrücklich auslöst.</p>
+<p data-i18n="privacy.section_4_p2">Wir können nicht auf dein Pinterest-Passwort zugreifen. Ohne deine ausdrückliche Aktion und Genehmigung veröffentlichen, bearbeiten oder löschen wir keine Pinterest-Inhalte. Private Nachrichten, Zahlungsdaten und andere sensible Daten werden nicht abgerufen.</p>
 
-<h2 data-i18n="privacy.section_5_title">5. Token Storage and Data Retention</h2>
-<p data-i18n="privacy.section_5_p1">When you authorize our application, Pinterest provides us with an access token and a refresh token. These tokens are stored securely and used solely to maintain your authorized connection. You can revoke access at any time through your Pinterest account settings. Upon revocation, all stored Pinterest tokens are permanently deleted.</p>
+<h2 data-i18n="privacy.section_5_title">5. Tokenspeicherung und Aufbewahrung</h2>
+<p data-i18n="privacy.section_5_p1">Nach der Autorisierung stellt Pinterest ein Zugriffs- und ein Aktualisierungstoken bereit. Diese Tokens werden sicher gespeichert und nur zur Aufrechterhaltung der autorisierten Verbindung verwendet. Du kannst den Zugriff jederzeit in deinem Pinterest-Konto widerrufen. Danach werden die gespeicherten Tokens dauerhaft gelöscht.</p>
 
-<h2 data-i18n="privacy.section_6_title">6. Third-Party Services</h2>
-<p data-i18n="privacy.section_6_p1">We may use third-party services (Pinterest API, Amazon Associates, OpenAI API) to provide our service. These services have their own privacy policies that govern their use of data.</p>
+<h2 data-i18n="privacy.section_6_title">6. Dienste Dritter</h2>
+<p data-i18n="privacy.section_6_p1">Zur Bereitstellung unseres Angebots können wir Dienste Dritter wie die Pinterest API, Amazon Associates und die OpenAI API verwenden. Für diese Dienste gelten jeweils eigene Datenschutzbestimmungen.</p>
 
 <h2>6a. OpenAI API Usage</h2>
 <p>We use the OpenAI API for automated content generation and product image creation. Product information required for content generation may be processed through the OpenAI API. We do not intentionally transmit personal user data to OpenAI as part of normal website operation.</p>
@@ -73,8 +77,8 @@
 <h2>6b. International Data Transfers</h2>
 <p>Where personal data is transferred outside the European Economic Area, such transfers are carried out in accordance with applicable data protection laws and appropriate safeguards where required.</p>
 
-<h2 data-i18n="privacy.section_7_title">7. Your Rights (GDPR/EEA)</h2>
-<p data-i18n="privacy.section_7_p1">If you are in the European Economic Area, you have the right to access, correct, delete, or restrict processing of your personal data. You may also object to processing and have the right to data portability. Contact us at mushvig.azizov@gmail.com to exercise any of these rights.</p>
+<h2 data-i18n="privacy.section_7_title">7. Deine Rechte (DSGVO/EWR)</h2>
+<p data-i18n="privacy.section_7_p1">Im Europäischen Wirtschaftsraum hast du das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung deiner personenbezogenen Daten. Du kannst der Verarbeitung widersprechen und Datenübertragbarkeit verlangen. Kontaktiere dazu mushvig.azizov@gmail.com.</p>
 
 <h2>7a. Data Retention</h2>
 <p>Email inquiries and associated data are retained for a maximum of 12 months after the last correspondence. Pinterest tokens are deleted immediately upon revocation through your Pinterest account settings. Language preferences stored in localStorage remain until you clear your browser data.</p>
@@ -82,8 +86,8 @@
 <h2>7b. Legal Basis for Processing (GDPR Art. 6)</h2>
 <p>Processing of your data is based on: your consent (Art. 6(1)(a) GDPR) for Pinterest OAuth authorization; our legitimate interest (Art. 6(1)(f) GDPR) for website operation, security monitoring, and server log analysis; and legal obligation (Art. 6(1)(c) GDPR) for data required by applicable law.</p>
 
-<h2 data-i18n="privacy.section_8_title">8. Contact</h2>
-<p><span data-i18n="privacy.contact_prefix">For privacy-related questions, contact:</span> <a href="mailto:mushvig.azizov@gmail.com">mushvig.azizov@gmail.com</a></p>
+<h2 data-i18n="privacy.section_8_title">8. Kontakt</h2>
+<p><span data-i18n="privacy.contact_prefix">Bei Fragen zum Datenschutz kontaktiere uns:</span> <a href="mailto:mushvig.azizov@gmail.com">mushvig.azizov@gmail.com</a></p>
 
     </div></div></section>
   </main>
@@ -99,7 +103,7 @@
 
         <a href="/about.html">About</a>
         <a href="/contact.html">Contact</a>
-        <a href="/privacy.html" data-i18n="nav.privacy">Privacy Policy</a>
+        <a href="/privacy.html" data-i18n="nav.privacy">Datenschutz</a>
         <a href="/terms.html">Terms</a>
         <a href="/affiliate-disclosure.html">Affiliate Disclosure</a>
         <a href="/editorial-policy.html">Editorial Policy</a>
@@ -113,9 +117,10 @@
       </div>
       <div class="disclosure">© 2026 Daily Deal Finder. All rights reserved.</div>
     </div>
-  <p class="amazon-disclosure" data-i18n="footer.amazon_disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
+  <p class="amazon-disclosure" data-i18n="footer.amazon_disclosure">Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.</p>
   </footer>
 
   <script src="/js/i18n.js" defer></script>
+  <script src="/js/nav.js" defer></script>
 </body>
 </html>

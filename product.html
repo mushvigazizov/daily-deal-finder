@@ -23,23 +23,24 @@
   <link rel="stylesheet" href="/styles/product.css" />
 </head>
 <body class="product-detail-page">
-  <header class="site-header">
-    <a class="brand" href="/">
-      <img src="/assets/logo.png" alt="Daily Deal Finder logo">
-      <span>Daily Deal Finder</span>
-    </a>
-    <nav>
+<a class="skip-link" href="#product-page" data-i18n="common.skip_to_content">Zum Inhalt springen</a>
+  <header class="topbar">
+  <div class="container nav">
+    <a class="brand" href="/"><img src="/assets/logo.png" alt="Daily Deal Finder Logo" width="78" height="78"><span>Daily Deal Finder</span></a>
+    <div class="language-switcher" aria-label="Language selector">
+      <a href="?lang=en" data-language="en" hreflang="en">EN</a>
+      <a href="?lang=de" data-language="de" hreflang="de">DE</a>
+    </div>
+    <button class="menu-toggle" type="button" aria-controls="site-menu" aria-expanded="false" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
+    <nav class="menu" id="site-menu" aria-label="Hauptmenü">
       <a href="/" data-i18n="nav.home">Startseite</a>
-      <a href="/privacy.html" data-i18n="nav.privacy">Datenschutz</a>
-      <a href="/terms.html" data-i18n="nav.terms">AGB</a>
+      <a href="/#categories" data-i18n="nav.categories">Kategorien</a>
+      <a href="/#ratgeber" data-i18n="nav.guides">Ratgeber</a>
+      <a href="/about.html" data-i18n="nav.about">Über uns</a>
       <a href="/contact.html" data-i18n="nav.contact">Kontakt</a>
     </nav>
-      <div class="language-switcher" aria-label="Language selector">
-        <a href="?lang=en" data-language="en">EN</a>
-        <a href="?lang=de" data-language="de">DE</a>
-      </div>
-
-  </header>
+  </div>
+</header>
 
   <main id="product-page" class="product-page-container">
     <p data-i18n="product.loading">Produkt wird geladen...</p>
@@ -71,16 +72,17 @@
       </div>
       <div class="disclosure">© 2026 Daily Deal Finder. All rights reserved.</div>
     </div>
-  <p class="amazon-disclosure" data-i18n="footer.amazon_disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
+  <p class="amazon-disclosure" data-i18n="footer.amazon_disclosure">Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.</p>
   </footer>
 
 
-  <script src="/js/i18n.js"></script>
-  <script src="/js/products.js?v=10"></script>
+  <script src="/js/i18n.js" defer></script>
+  <script src="/js/products.js?v=11" defer></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       initProductPage();
     });
   </script>
+  <script src="/js/nav.js" defer></script>
 </body>
 </html>

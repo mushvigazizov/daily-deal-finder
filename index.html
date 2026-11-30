@@ -1,79 +1,101 @@
 <!doctype html>
-<html lang="en">
+<html lang="de">
 <head>
 <meta name="p:domain_verify" content="4d4c0cb3b04281cf2c0a280f6d2ff91e" />
     <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Daily Deal Finder | Smart Shopping Ideas</title>
-  <meta name="description" content="Discover daily deals, smart shopping ideas, product recommendations, and useful finds for everyday life." />
+  <title>Daily Deal Finder – Produktempfehlungen für Camping, Haushalt &amp; mehr</title>
+  <meta name="description" content="Ausgewählte Amazon-Produkte für Camping, Haushalt, Küche und Technik – mit Kaufberatung und transparenten Affiliate-Hinweisen." />
   <!-- Open Graph -->
-  <meta property="og:title" content="Daily Deal Finder | Smart Shopping Ideas">
-  <meta property="og:description" content="Discover daily deals, smart shopping ideas, product recommendations, and useful finds for everyday life.">
+  <meta property="og:title" content="Daily Deal Finder – Produktempfehlungen für Camping, Haushalt &amp; mehr">
+  <meta property="og:description" content="Ausgewählte Amazon-Produkte für Camping, Haushalt, Küche und Technik – mit Kaufberatung und transparenten Affiliate-Hinweisen.">
   <meta property="og:image" content="https://daily-deal-finder.com/assets/logo.png">
   <meta property="og:url" content="https://daily-deal-finder.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Daily Deal Finder">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:image" content="https://daily-deal-finder.com/assets/logo.png">
   <link rel="canonical" href="https://daily-deal-finder.com/">
+  <link rel="alternate" hreflang="de" href="https://daily-deal-finder.com/">
+  <link rel="alternate" hreflang="en" href="https://daily-deal-finder.com/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://daily-deal-finder.com/">
   <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
   <link rel="apple-touch-icon" href="/assets/logo.svg">
   <meta name="pinterest-rich-pin" content="false">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://daily-deal-finder.com/#website",
+        "url": "https://daily-deal-finder.com/",
+        "name": "Daily Deal Finder",
+        "inLanguage": ["de-DE", "en"]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://daily-deal-finder.com/#organization",
+        "name": "Daily Deal Finder",
+        "url": "https://daily-deal-finder.com/",
+        "logo": "https://daily-deal-finder.com/assets/logo.png"
+      }
+    ]
+  }
+  </script>
   <link rel="stylesheet" href="/styles.css" />
   <link rel="stylesheet" href="/styles/base.css" />
   <link rel="stylesheet" href="/styles/header.css" />
   <link rel="stylesheet" href="/styles/footer.css" />
-  <link rel="stylesheet" href="/styles/premium-v2.css?v=7">
+  <link rel="stylesheet" href="/styles/premium-v2.css?v=9">
 </head>
-<body class="home-page">
+<body class="home-page" data-meta-key="home">
+<a class="skip-link" href="#main" data-i18n="common.skip_to_content">Zum Inhalt springen</a>
   <header class="topbar">
-    <div class="container nav">
-      <a class="brand" href="/">
-        <img src="/assets/logo.png" alt="Daily Deal Finder logo">
-        <span>Daily Deal Finder</span>
-      </a>
-      <nav class="menu">
-        <a href="/">Home</a>
-        <a href="/about.html" data-i18n="nav.about">About</a>
-        <a href="/privacy.html" data-i18n="nav.privacy">Privacy Policy</a>
-        <a href="/terms.html" data-i18n="nav.terms">Terms</a>
-        <a href="/impressum.html" data-i18n="nav.impressum">Impressum</a>
-        <a href="/affiliate-disclosure.html" data-i18n="nav.affiliate">Affiliate</a>
-        <a href="/contact.html" data-i18n="nav.contact">Contact</a>
-      </nav>
-        <div class="language-switcher" aria-label="Language selector">
-          <a href="?lang=en" data-language="en">EN</a>
-          <a href="?lang=de" data-language="de">DE</a>
-        </div>
-
+  <div class="container nav">
+    <a class="brand" href="/"><img src="/assets/logo.png" alt="Daily Deal Finder Logo" width="78" height="78"><span>Daily Deal Finder</span></a>
+    <div class="language-switcher" aria-label="Language selector">
+      <a href="?lang=en" data-language="en" hreflang="en">EN</a>
+      <a href="?lang=de" data-language="de" hreflang="de">DE</a>
     </div>
-  </header>
+    <button class="menu-toggle" type="button" aria-controls="site-menu" aria-expanded="false" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
+    <nav class="menu" id="site-menu" aria-label="Hauptmenü">
+      <a href="/" data-i18n="nav.home">Startseite</a>
+      <a href="/#categories" data-i18n="nav.categories">Kategorien</a>
+      <a href="/#ratgeber" data-i18n="nav.guides">Ratgeber</a>
+      <a href="/about.html" data-i18n="nav.about">Über uns</a>
+      <a href="/contact.html" data-i18n="nav.contact">Kontakt</a>
+    </nav>
+  </div>
+</header>
 
-  <main>
+  <main id="main">
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="eyebrow" data-i18n="hero.eyebrow">AI-assisted research • editorial care • smarter shopping</div>
-          <h1 data-i18n="hero.title">Discover products worth buying.</h1>
-          <p class="lead" data-i18n="hero.description">Thoughtful product discovery, carefully organized recommendations, and practical ideas designed to help you shop with more confidence.</p>
-          <div class="actions"><a class="btn primary" href="#products" data-i18n="hero.primary_button">Explore Today’s Picks</a><a class="btn secondary" href="/how-we-select-products.html" data-i18n="hero.secondary_button">How We Select Products</a></div>
-          <div class="trust"><span data-i18n="home.trust_daily">Curated daily</span><span data-i18n="home.trust_transparent">Transparent recommendations</span><span data-i18n="home.trust_shoppers">Built for smart shoppers</span></div>
+          <div class="eyebrow" data-i18n="hero.eyebrow">KI-gestützte Recherche • Redaktionelle Sorgfalt • Besser einkaufen</div>
+          <h1 data-i18n="hero.title">Entdecke Produkte, die sich wirklich lohnen.</h1>
+          <p class="lead" data-i18n="hero.description">Sorgfältig ausgewählte Produktempfehlungen und praktische Ideen, die dir helfen, sicherer und bewusster einzukaufen.</p>
+          <div class="actions"><a class="btn primary" href="#products" data-i18n="hero.primary_button">Heutige Empfehlungen</a><a class="btn secondary" href="/how-we-select-products.html" data-i18n="hero.secondary_button">So wählen wir Produkte aus</a></div>
+          <div class="trust"><span data-i18n="home.trust_daily">Täglich kuratiert</span><span data-i18n="home.trust_transparent">Transparente Empfehlungen</span><span data-i18n="home.trust_shoppers">Für bewusste Käufer entwickelt</span></div>
         </div>
         <div class="mockup">
           <div class="deal-card">
             <div class="deal-top">
-              <span class="badge" data-i18n="home.featured_badge">Editorial selection</span>
-              <span class="price" data-i18n="home.featured_status">Verified picks</span>
+              <span class="badge" data-i18n="home.featured_badge">Redaktionelle Auswahl</span>
+              <span class="price" data-i18n="home.featured_status">Ausgewählte Tipps</span>
             </div>
-            <h2 data-i18n="home.featured_title">Useful products. Better decisions.</h2>
-            <p data-i18n="home.featured_description">Explore carefully presented product ideas across camping, home, kitchen, technology, and everyday life.</p>
-            <a class="featured-link" href="#products" data-i18n="home.featured_link">View selected products</a>
+            <h2 data-i18n="home.featured_title">Nützliche Produkte. Bessere Entscheidungen.</h2>
+            <p data-i18n="home.featured_description">Entdecke übersichtlich aufbereitete Produktideen aus Camping, Haushalt, Küche, Technik und dem täglichen Leben.</p>
+            <a class="featured-link" href="#products" data-i18n="home.featured_link">Ausgewählte Produkte ansehen</a>
           </div>
           <div class="grid-products">
-            <a class="mini" href="/category.html?category=home">🏡<strong data-i18n="categories.home.title">Home</strong><p data-i18n="home.mini_home_description">Useful everyday items</p></a>
-            <a class="mini" href="/category.html?category=tech">💻<strong data-i18n="categories.tech.title">Tech</strong><p data-i18n="home.mini_tech_description">Useful gadgets and smart devices</p></a>
-            <a class="mini" href="/category.html?category=kitchen">🍳<strong data-i18n="categories.kitchen.title">Kitchen</strong><p data-i18n="home.mini_kitchen_description">Practical cooking finds</p></a>
-            <a class="mini" href="/category.html?category=gifts">🎁<strong data-i18n="categories.gifts.title">Gifts</strong><p data-i18n="home.mini_gifts_description">Useful gift ideas for every occasion</p></a>
+            <a class="mini" href="/category.html?category=camping">🏕️<strong data-i18n="categories.camping.title">Camping &amp; Outdoor</strong><p data-i18n="home.mini_camping_description">Zelte, Schlafen, Kochen</p></a>
+            <a class="mini" href="/category.html?category=home">🏡<strong data-i18n="categories.home.title">Haus &amp; Garten</strong><p data-i18n="home.mini_home_description">Nützliche Dinge für den Alltag</p></a>
+            <a class="mini" href="/category.html?category=kitchen">🍳<strong data-i18n="categories.kitchen.title">Küche &amp; Essen</strong><p data-i18n="home.mini_kitchen_description">Praktische Küchenideen</p></a>
+            <a class="mini" href="/category.html?category=tech">💻<strong data-i18n="categories.tech.title">Technik</strong><p data-i18n="home.mini_tech_description">Nützliche Geräte und smarte Technik</p></a>
           </div>
         </div>
       </div>
@@ -81,52 +103,57 @@
 
     <section class="section" id="categories">
       <div class="container">
-        <h2 data-i18n="home.categories_title">Featured categories</h2>
-        <p class="head" data-i18n="home.categories_description">A simple place to discover product inspiration without scrolling through endless shops.</p>
+        <h2 data-i18n="home.categories_title">Ausgewählte Kategorien</h2>
+        <p class="head" data-i18n="home.categories_description">Ein übersichtlicher Ort für Produktideen, ohne endlos durch Onlineshops scrollen zu müssen.</p>
         <div class="cards">
-          <a class="card" href="/category.html?category=camping"><div class="icon">🏕️</div><h3 data-i18n="categories.camping.title">Camping</h3><p data-i18n="categories.camping.description">Outdoor essentials, tents, hiking and adventure gear.</p></a>
-          <a class="card" href="/category.html?category=home"><div class="icon">🏠</div><h3 data-i18n="categories.home.title">Home</h3><p data-i18n="categories.home.description">Functional home essentials, organizers, and everyday helpers.</p></a>
-          <a class="card" href="/category.html?category=kitchen"><div class="icon">🍳</div><h3 data-i18n="categories.kitchen.title">Kitchen</h3><p data-i18n="categories.kitchen.description">Useful kitchen tools, smart accessories, and cooking inspiration.</p></a>
-          <a class="card" href="/category.html?category=tech"><div class="icon">💻</div><h3 data-i18n="categories.tech.title">Tech</h3><p data-i18n="categories.tech.description">Smart gadgets, practical accessories, and useful technology.</p></a>
-          <a class="card" href="/category.html?category=outdoor"><div class="icon">🥾</div><h3 data-i18n="categories.outdoor.title">Outdoor</h3><p data-i18n="categories.outdoor.description">Practical equipment for hiking, travel, and outdoor adventures.</p></a>
-          <a class="card" href="/category.html?category=beauty"><div class="icon">✨</div><h3 data-i18n="categories.beauty.title">Beauty</h3><p data-i18n="categories.beauty.description">Selected beauty tools, personal care, and everyday essentials.</p></a>
-          <a class="card" href="/category.html?category=pets"><div class="icon">🐶</div><h3 data-i18n="categories.pets.title">Pets</h3><p data-i18n="categories.pets.description">Helpful product inspiration for pets and pet owners.</p></a>
-          <a class="card" href="/category.html?category=gifts"><div class="icon">🎁</div><h3 data-i18n="categories.gifts.title">Gifts</h3><p data-i18n="categories.gifts.description">Thoughtful gift ideas and useful finds for special occasions.</p></a>
+          <a class="card" href="/category.html?category=camping" data-category-card="camping"><div class="icon" aria-hidden="true">🏕️</div><h3 data-i18n="categories.camping.title">Camping &amp; Outdoor</h3><p data-i18n="categories.camping.description">Outdoor-Ausrüstung, Zelte, Wandern und Abenteuer.</p><span class="category-count"></span></a>
+          <a class="card" href="/category.html?category=home" data-category-card="home"><div class="icon" aria-hidden="true">🏠</div><h3 data-i18n="categories.home.title">Haus &amp; Garten</h3><p data-i18n="categories.home.description">Praktische Haushaltsprodukte, Organizer und tägliche Helfer.</p><span class="category-count"></span></a>
+          <a class="card" href="/category.html?category=kitchen" data-category-card="kitchen"><div class="icon" aria-hidden="true">🍳</div><h3 data-i18n="categories.kitchen.title">Küche &amp; Essen</h3><p data-i18n="categories.kitchen.description">Nützliche Küchenhelfer, Zubehör und Inspiration zum Kochen.</p><span class="category-count"></span></a>
+          <a class="card" href="/category.html?category=tech" data-category-card="tech"><div class="icon" aria-hidden="true">💻</div><h3 data-i18n="categories.tech.title">Technik</h3><p data-i18n="categories.tech.description">Smarte Geräte, praktisches Zubehör und nützliche Technik.</p><span class="category-count"></span></a>
+          <a class="card" href="/category.html?category=travel" data-category-card="travel"><div class="icon" aria-hidden="true">🧳</div><h3 data-i18n="categories.travel.title">Reisen</h3><p data-i18n="categories.travel.description">Koffer, Trolleys und praktisches Reisegepäck für unterwegs.</p><span class="category-count"></span></a>
+          <a class="card" href="/category.html?category=fitness" data-category-card="fitness"><div class="icon" aria-hidden="true">💪</div><h3 data-i18n="categories.fitness.title">Fitness</h3><p data-i18n="categories.fitness.description">Sportbekleidung und Zubehör für Training, Yoga und Alltag.</p><span class="category-count"></span></a>
+          <a class="card" href="/category.html?category=pets" data-category-card="pets"><div class="icon" aria-hidden="true">🐶</div><h3 data-i18n="categories.pets.title">Tierbedarf</h3><p data-i18n="categories.pets.description">Nützliche Produktideen für Haustiere und ihre Besitzer.</p><span class="category-count"></span></a>
         </div>
       </div>
     </section>
 
     <section class="section" id="products">
       <div class="container">
-        <h2 data-i18n="home.products_title">🏕️ Camping & Outdoor</h2>
-        <p class="head" data-i18n="home.products_description">Carefully selected camping gear and practical outdoor essentials.</p>
+        <h2 data-i18n="home.products_title">Aktuelle Empfehlungen</h2>
+        <p class="head" data-i18n="home.products_description">Sorgfältig ausgewählte Produkte aus unseren Kategorien.</p>
         <div id="product-grid" class="product-grid">
-          <p class="empty" data-i18n="home.products_loading">Loading selected products...</p>
+          <p class="empty" data-i18n="home.products_loading">Ausgewählte Produkte werden geladen...</p>
         </div>
+        <noscript><p class="empty">Für die Produktliste wird JavaScript benötigt. Alle Produkte findest du auch in den <a href="/category.html?category=camping">Kategorien</a>.</p></noscript>
+        <p class="more-link"><a class="btn secondary" href="/category.html?category=camping" data-i18n="home.all_products">Alle Camping-Produkte ansehen</a></p>
       </div>
     </section>
 
     <section class="section">
       <div class="container split">
         <div class="panel">
-          <div class="eyebrow" style="color:#f5a800" data-i18n="home.trust_eyebrow">Why trust us</div>
-          <h2 style="color:#fff" data-i18n="home.trust_title">Clear recommendations, not noise.</h2>
-          <p data-i18n="home.trust_description">We focus on useful product discovery, transparent affiliate disclosure, and simple content that helps visitors make better shopping decisions.</p>
-          <div class="actions"><a class="btn secondary" href="/about.html" data-i18n="home.about_button">About Daily Deal Finder</a></div>
+          <div class="eyebrow" style="color:#f5a800" data-i18n="home.trust_eyebrow">Warum du uns vertrauen kannst</div>
+          <h2 style="color:#fff" data-i18n="home.trust_title">Klare Empfehlungen statt Informationsflut.</h2>
+          <p data-i18n="home.trust_description">Wir konzentrieren uns auf nützliche Produktideen, transparente Affiliate-Hinweise und verständliche Inhalte für bessere Kaufentscheidungen.</p>
+          <div class="actions"><a class="btn secondary" href="/about.html" data-i18n="home.about_button">Über Daily Deal Finder</a></div>
         </div>
         <div class="panel light">
-          <h2 data-i18n="home.confidence_title">Shop With Confidence</h2>
-          <p data-i18n="home.confidence_description">We carefully research product ideas, clearly disclose affiliate relationships, and strive to provide honest, useful recommendations.</p>
-          <p data-i18n="home.confidence_disclosure">Some links may earn us a commission at no additional cost to you. We never claim to represent Amazon or Pinterest, and all trademarks belong to their respective owners.</p>
+          <h2 data-i18n="home.confidence_title">Mit Vertrauen einkaufen</h2>
+          <p data-i18n="home.confidence_description">Wir recherchieren Produktideen sorgfältig, legen Affiliate-Beziehungen offen und bemühen uns um ehrliche und hilfreiche Empfehlungen.</p>
+          <p data-i18n="home.confidence_disclosure">Einige Links können uns eine Provision einbringen, ohne dass für dich zusätzliche Kosten entstehen. Wir vertreten weder Amazon noch Pinterest. Alle Marken gehören ihren jeweiligen Eigentümern.</p>
         </div>
       </div>
     </section>
  <section class="section" id="ratgeber">
       <div class="container">
-        <h2>📘 Ratgeber & Kaufberatung</h2>
+        <h2 data-i18n="home.guides_title">Ratgeber &amp; Kaufberatung</h2>
         <p class="head">Hilfreiche Kaufberatung, die dir bei der Auswahl der richtigen Produkte hilft.</p>
-        <div class="cards">
-          <a class="card" href="/ratgeber-2-personen-zelt.html"><div class="icon">🏕️</div><h3>2-Personen-Zelt kaufen</h3><p>Worauf es bei Wassersäule, Aufbau, Platz und Gewicht wirklich ankommt.</p></a>
+        <div class="cards guide-cards">
+          <a class="card" href="/ratgeber-2-personen-zelt.html"><div class="icon" aria-hidden="true">🏕️</div><h3>2-Personen-Zelt kaufen</h3><p>Worauf es bei Wassersäule, Aufbau, Platz und Gewicht wirklich ankommt.</p></a>
+          <a class="card" href="/ratgeber-camping-basics.html"><div class="icon" aria-hidden="true">🎒</div><h3>Camping-Basics: 5 Dinge für unterwegs</h3><p>Rucksack, Tisch, Werkzeug und Gas zum Kochen – eine gute Grundlage für deine Tour.</p></a>
+          <a class="card" href="/ratgeber-camping-herbst.html"><div class="icon" aria-hidden="true">🍂</div><h3>Camping im Herbst: 7 Dinge, die du brauchst</h3><p>Kalte Nächte, Regen und früh dunkel: So bleibst du warm, trocken und sicher.</p></a>
+          <a class="card" href="/ratgeber-warm-trocken.html"><div class="icon" aria-hidden="true">🧤</div><h3>Warm &amp; trocken: 5 Dinge für kalte Tage</h3><p>Ideen aus unserem Katalog, damit es draußen gemütlicher wird.</p></a>
+          <a class="card" href="/ratgeber-notfall-technik.html"><div class="icon" aria-hidden="true">🔦</div><h3>Notfall &amp; Technik: 5 Dinge für Strom &amp; Sicherheit</h3><p>Strom, Funk, Wasser und Erste Hilfe für unterwegs.</p></a>
         </div>
       </div>
     </section> </main>
@@ -137,36 +164,37 @@
       <div class="footgrid">
         <div>
           <strong>Daily Deal Finder</strong>
-          <p data-i18n="footer.description">Smart shopping ideas, useful product inspiration, and transparent affiliate recommendations.</p>
+          <p data-i18n="footer.description">Clevere Einkaufsideen, nützliche Produktinspiration und transparente Affiliate-Empfehlungen.</p>
         </div>
         <nav>
 
-        <a href="/about.html" data-i18n="nav.about">About</a>
-        <a href="/contact.html" data-i18n="nav.contact">Contact</a>
-        <a href="/privacy.html" data-i18n="nav.privacy">Privacy Policy</a>
-        <a href="/terms.html" data-i18n="nav.terms">Terms</a>
-        <a href="/affiliate-disclosure.html" data-i18n="footer.affiliate_disclosure">Affiliate Disclosure</a>
-        <a href="/editorial-policy.html" data-i18n="footer.editorial_policy">Editorial Policy</a>
-        <a href="/how-we-select-products.html" data-i18n="footer.selection_policy">How We Select Products</a>
-        <a href="/ai-content-disclosure.html" data-i18n="footer.ai_disclosure">AI & Content Disclosure</a>
-        <a href="/pinterest-integration.html" data-i18n="footer.pinterest_integration">Pinterest Integration</a>
-        <a href="/our-mission.html" data-i18n="footer.mission">Our Mission</a>
+        <a href="/about.html" data-i18n="nav.about">Über uns</a>
+        <a href="/contact.html" data-i18n="nav.contact">Kontakt</a>
+        <a href="/privacy.html" data-i18n="nav.privacy">Datenschutz</a>
+        <a href="/terms.html" data-i18n="nav.terms">Nutzungsbedingungen</a>
+        <a href="/affiliate-disclosure.html" data-i18n="footer.affiliate_disclosure">Affiliate-Hinweis</a>
+        <a href="/editorial-policy.html" data-i18n="footer.editorial_policy">Redaktionelle Richtlinien</a>
+        <a href="/how-we-select-products.html" data-i18n="footer.selection_policy">So wählen wir Produkte aus</a>
+        <a href="/ai-content-disclosure.html" data-i18n="footer.ai_disclosure">KI- und Inhaltshinweis</a>
+        <a href="/pinterest-integration.html" data-i18n="footer.pinterest_integration">Pinterest-Integration</a>
+        <a href="/our-mission.html" data-i18n="footer.mission">Unsere Mission</a>
         <a href="/impressum.html" data-i18n="nav.impressum">Impressum</a>
 
         </nav>
       </div>
-      <div class="disclosure" data-i18n="footer.copyright">© 2026 Daily Deal Finder. All rights reserved.</div>
+      <div class="disclosure" data-i18n="footer.copyright">© 2026 Daily Deal Finder. Alle Rechte vorbehalten.</div>
     </div>
-  <p class="amazon-disclosure" data-i18n="footer.amazon_disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
+  <p class="amazon-disclosure" data-i18n="footer.amazon_disclosure">Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.</p>
   </footer>
 
 
-  <script src="/js/i18n.js"></script>
-  <script src="/js/products.js?v=10"></script>
+  <script src="/js/i18n.js" defer></script>
+  <script src="/js/products.js?v=11" defer></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       initHomePage();
     });
   </script>
+  <script src="/js/nav.js" defer></script>
 </body>
 </html>

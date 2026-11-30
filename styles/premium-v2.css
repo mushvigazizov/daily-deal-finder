@@ -1118,3 +1118,77 @@ html[lang="ru"] .hero h1 {
   font-size: 0.72rem;
   text-align: center;
 }
+
+/* ===== Verbesserungen 2026-11-30 ===== */
+
+/* Kategorie-Kacheln: gleichmäßig umbrechen, Anzahl anzeigen */
+.home-page .cards {
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+}
+
+.category-count {
+  display: block;
+  margin-top: 12px;
+  color: var(--v2-gold-soft);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.category-count:empty { display: none; }
+
+[data-category-card][hidden] { display: none; }
+
+.more-link,
+.load-more-wrap {
+  margin-top: 28px;
+  text-align: center;
+}
+
+.load-more-wrap { padding-bottom: 60px; }
+
+.more-link .btn,
+.load-more-wrap .btn {
+  min-width: 240px;
+  min-height: 52px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+/* Produktkarten: gleichmäßige Bildfläche, Text nicht abschneiden */
+.product-card .product-image-wrap { background: #f3f5f8; }
+
+.category-page .product-card p {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.product-card a:focus-visible,
+.btn:focus-visible,
+.button:focus-visible {
+  outline: 3px solid var(--v2-gold);
+  outline-offset: 3px;
+}
+
+/* Handy: kompakter Einstieg, größere Tippflächen */
+@media (max-width: 620px) {
+  .hero,
+  .home-page .hero { padding-top: 32px; padding-bottom: 40px; }
+
+  .hero h1 { font-size: clamp(1.9rem, 8.5vw, 2.4rem); }
+
+  .home-page .topbar .container { width: 100%; }
+
+  .actions .btn { min-height: 52px; }
+
+  .home-page .cards { grid-template-columns: 1fr; }
+}
+
+/* Kontrast-Korrektur: Status-Badge und Link in der dunklen Hero-Karte */
+.deal-card .price {
+  background: rgba(245, 185, 66, 0.14);
+  color: var(--v2-gold-soft);
+}
+
+.deal-card .featured-link { color: var(--v2-gold-soft); }

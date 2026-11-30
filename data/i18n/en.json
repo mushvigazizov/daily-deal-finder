@@ -12,7 +12,9 @@
     "how_we_select_products": "How We Select Products",
     "ai_content_disclosure": "AI & Content Disclosure",
     "pinterest_integration": "Pinterest Integration",
-    "our_mission": "Our Mission"
+    "our_mission": "Our Mission",
+    "categories": "Categories",
+    "guides": "Guides"
   },
   "hero": {
     "eyebrow": "AI-assisted research • Editorial care • Smarter shopping",
@@ -30,7 +32,11 @@
     "ai_visual": "AI Visual",
     "advertisement": "#Ad",
     "view_on_amazon": "View on Amazon",
-    "amazon_link_pending": "Amazon link under review"
+    "amazon_link_pending": "Amazon link under review",
+    "skip_to_content": "Skip to content",
+    "products_count": "products",
+    "show_more": "Show more",
+    "product_single": "product"
   },
   "product": {
     "loading": "Loading product...",
@@ -81,6 +87,18 @@
     "gifts": {
       "title": "Gifts",
       "description": "Thoughtful gift ideas and useful finds for special occasions."
+    },
+    "lifestyle": {
+      "title": "Lifestyle",
+      "description": "Everyday products and practical ideas for home and on the go."
+    },
+    "travel": {
+      "title": "Travel",
+      "description": "Suitcases, trolleys and practical luggage for the road."
+    },
+    "fitness": {
+      "title": "Fitness",
+      "description": "Sportswear and gear for workouts, yoga and everyday life."
     }
   },
   "home": {
@@ -96,8 +114,8 @@
     "mini_lifestyle_description": "Useful ideas for everyday living",
     "categories_title": "Featured categories",
     "categories_description": "A simple place to discover product inspiration without scrolling through endless shops.",
-    "products_title": "🏕️ Camping & Outdoor",
-    "products_description": "Carefully selected camping gear and practical outdoor essentials.",
+    "products_title": "Latest picks",
+    "products_description": "Carefully selected products from our categories.",
     "products_loading": "Loading selected products...",
     "trust_eyebrow": "Why trust us",
     "trust_title": "Clear recommendations. Smarter choices.",
@@ -108,8 +126,11 @@
     "confidence_disclosure": "Some links may earn us a commission at no additional cost to you. We never claim to represent Amazon or Pinterest, and all trademarks belong to their respective owners.",
     "mini_tech_description": "Useful gadgets and smart devices",
     "mini_gifts_description": "Useful gift ideas for every occasion",
-    "featured_status": "Verified picks",
-    "featured_link": "View selected products"
+    "featured_status": "Selected picks",
+    "featured_link": "View selected products",
+    "mini_camping_description": "Tents, sleeping, cooking",
+    "all_products": "View all camping products",
+    "guides_title": "Guides & Buying Advice"
   },
   "footer": {
     "amazon_disclosure": "As an Amazon Associate I earn from qualifying purchases.",
@@ -225,5 +246,11 @@
     "copyright_text": "Content and works created by the operator of this website are subject to copyright law. Reproduction, editing, or distribution requires the operator's written permission.",
     "amazon_title": "Amazon Associates",
     "amazon_text": "As an Amazon Associate, we earn from qualifying purchases. Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates."
+  },
+  "meta": {
+    "home": {
+      "title": "Daily Deal Finder | Smart Shopping Ideas",
+      "description": "Discover selected Amazon products for camping, home, kitchen and tech, with buying guides and transparent affiliate disclosure."
+    }
   }
 }

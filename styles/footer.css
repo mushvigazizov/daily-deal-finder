@@ -50,3 +50,10 @@ footer .brand img {
 .footgrid nav{grid-column:2 / 4;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;align-content:start}
 .amazon-disclosure{width:min(1180px,92%);margin:26px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);color:#ffffff;font-size:15px;font-weight:600;line-height:1.5}
 @media(max-width:760px){.footgrid nav{grid-column:auto}}
+
+/* Handy: Footer einspaltig, Links nicht überlappend */
+@media (max-width: 760px) {
+  .footgrid { grid-template-columns: 1fr; gap: 24px; }
+  .footgrid nav { grid-column: auto; }
+  .footgrid nav a { display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
+}

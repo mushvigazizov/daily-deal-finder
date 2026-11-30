@@ -162,3 +162,13 @@
   font-size: 12px;
   padding: 8px 13px;
 }
+
+/* Produktbild: nicht übergroß, vollständig sichtbar */
+.product-main-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(70vh, 640px);
+  object-fit: contain;
+  background: #f3f5f8;
+}
