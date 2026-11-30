@@ -31,7 +31,8 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 class StaticPagesBrowserTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        handler = functools.partial(Quiet, directory=str(ROOT))
+        import os  # DDF_SERVE_DIR=dist prüft die tatsächlich veröffentlichte Ausgabe
+        handler = functools.partial(Quiet, directory=os.environ.get("DDF_SERVE_DIR") or str(ROOT))
         cls.server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
         cls.base = "http://127.0.0.1:%d" % cls.server.server_address[1]
         threading.Thread(target=cls.server.serve_forever, daemon=True).start()

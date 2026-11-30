@@ -109,7 +109,17 @@ class Sandbox:
         return next(p for p in payload["products"] if p["id"] == pid)
 
     # --- Fake-Produkt ---
-    def add_fake_product(self, **overrides):
+    def approve_fake(self):
+        """Simuliert die ausdrückliche Freigabe des Eigentümers (die Pipeline selbst erzeugt nie eine)."""
+        path = self.root / "data/pipeline_approvals.json"
+        data = read_json(path)
+        data["approvals"].append({"id": FAKE_ID, "field": "publish", "approved_by": "Eigentümer (Simulation)",
+                                  "date": "2026-11-30", "reason": "Simulationstest"})
+        write_json(path, data)
+
+    def add_fake_product(self, approve=True, **overrides):
+        if approve:
+            self.approve_fake()
         payload = self.load_products()
         template = self.product(payload, TEMPLATE_ID)
         text = json.dumps(template, ensure_ascii=False)
@@ -245,6 +255,12 @@ class PipelineSimulation(unittest.TestCase):
         for old in base:
             for field in ("id", "amazon_asin", "verified_asin", "verified_amazon_url", "amazon_url", "identity_hash"):
                 self.assertEqual(old.get(field), now[old["id"]].get(field))
+        # Öffentliches Verzeichnis: neue Seiten drin, nichts Internes
+        dist = sb.root / "dist"
+        self.assertTrue((dist / "produkt/camp-999/index.html").exists())
+        self.assertTrue((dist / "en/product/camp-999/index.html").exists())
+        for private in ("core", "scripts", "tests", "docs", "data/state", "data/pipeline_approvals.json", "netlify.toml"):
+            self.assertFalse((dist / private).exists(), private)
         # Nichts veröffentlicht: kein Remote, kein Push
         self.assertNotIn("git push", out)
 
@@ -432,16 +448,27 @@ class PipelineSimulation(unittest.TestCase):
         self.assertEqual(code, 1, out[-1500:])
         self.assertIn("Freigabe ungültig", out)
 
-    def test_new_product_needs_approval_when_switch_is_on(self):
+    def test_real_policy_requires_approval_for_new_products(self):
+        self.assertIs(read_json(ROOT / "data/pipeline_approvals.json").get("require_approval_for_new_products"), True)
+
+    def test_new_product_blocked_without_approval_then_passes_with_it(self):
         sb = self.sandbox()
-        sb.add_fake_product()
-        write_json(sb.root / "data/pipeline_approvals.json", {"approvals": [], "require_approval_for_new_products": True})
+        sb.add_fake_product(approve=False)
         code, out = sb.run()
         self.assertBlocked(sb, code, out, "new-product-approval", step="1")
-        write_json(sb.root / "data/pipeline_approvals.json", {"require_approval_for_new_products": True, "approvals": [
-            {"id": FAKE_ID, "field": "publish", "approved_by": "Mishka", "date": "2026-11-30", "reason": "Simulation"}]})
+        sb.approve_fake()
         code, out = sb.run()
         self.assertEqual(code, 0, out[-1500:])
+
+    def test_approval_for_other_product_does_not_cover_new_product(self):
+        sb = self.sandbox()
+        sb.add_fake_product(approve=False)
+        path = sb.root / "data/pipeline_approvals.json"
+        data = read_json(path)
+        data["approvals"].append({"id": "camp-001", "field": "publish", "approved_by": "Eigentümer", "date": "2026-11-30", "reason": "x"})
+        write_json(path, data)
+        code, out = sb.run()
+        self.assertBlocked(sb, code, out, "new-product-approval", step="1")
 
     # ------------------------------------------------------------------ Fehlerfälle: Umgebung
     def _stub(self, body):

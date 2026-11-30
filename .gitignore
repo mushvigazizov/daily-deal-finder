@@ -10,3 +10,4 @@ reports/
 
 backups/
 *.test-backup
+dist/

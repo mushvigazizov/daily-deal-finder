@@ -9,6 +9,7 @@ Reihenfolge (jeder Schritt stoppt den ganzen Prozess bei einem Fehler, Exit-Code
   2  SEITEN    scripts/build_product_pages.py          (statische DE/EN-Produktseiten)
   3  SITEMAP   scripts/generate_seo_files.py           (sitemap.xml mit hreflang, robots.txt)
   4  PRÜFUNG   SEO-Daten DE+EN je Seite, Sitemap vollständig, JSON-LD gültig, inaktive Produkte nirgends sichtbar
+  4b DIST      scripts/build_public.py                 (nur Modus netlify: dist/ = einzige öffentliche Ausgabe)
   5  TESTS     (nur Modus full/ci) Identitäts- und Qualitätstests (unittest) – unverändert streng
 
 Modi:
@@ -249,6 +250,12 @@ def main():
         print("\nPIPELINE GESTOPPT in Schritt 4 (%d Fehler)." % len(errors))
         return 1
     print("Alle statischen Seiten und die Sitemap sind vollständig und gültig.")
+
+    if args.mode == "netlify" and not args.check_only:
+        step("SCHRITT 4b – ÖFFENTLICHES VERZEICHNIS dist/ (nur Allowlist, nichts Internes)")
+        if run([py, "scripts/build_public.py"]) != 0:
+            print("\nPIPELINE GESTOPPT in Schritt 4b: dist/ ist unvollständig oder enthält Internes.")
+            return 1
 
     if args.mode in ("ci", "full"):
         step("SCHRITT 5 – TESTS (Identität + Qualität)")

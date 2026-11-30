@@ -1,4 +1,6 @@
 {
   "_note": "Ausdrückliche Freigaben des Eigentümers für Änderungen an geschützten Feldern bestehender Produkte (ASIN, Links, Hash). Standard: leer. Format: {\"id\":\"camp-001\",\"field\":\"verified_asin\",\"approved_by\":\"Name\",\"date\":\"JJJJ-MM-TT\",\"reason\":\"...\"}.",
-  "approvals": []
+  "approvals": [],
+  "require_approval_for_new_products": true,
+  "_note_new_products": "Vorübergehend aktiv (30.11.2026): Jedes NEUE aktive Produkt braucht hier einen Eintrag {id, field:'publish', approved_by, date, reason}, sonst schlägt der Build fehl und die alte Version bleibt live. Nur der Eigentümer trägt Freigaben ein."
 }

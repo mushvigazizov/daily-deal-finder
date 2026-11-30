@@ -1,0 +1,68 @@
+--- a/scripts/ddf_auto_add.sh	2026-11-30 13:59:04.535487533 +0100
++++ b/scripts/ddf_auto_add.sh	2026-11-30 13:59:04.555272138 +0100
+@@ -4,7 +4,7 @@
+ # JSON = normal identity JSON + 2 elave sahe:
+ #   "ref_url":      Amazon esas sekil linki
+ #   "overlay_text": pin seklinin alt yazisi
+-# Addimlar: yoxlama -> master skript -> overlay -> tehlukesiz deploy (yalniz 6 fayl).
++# Addimlar: yoxlama -> master skript -> overlay -> registry sync -> tehlukesiz deploy (yalniz 7 fayl).
+ # Pin ATILMIR. Pin yalniz bota "camp-0XX" yazib Approve basanda gedir.
+ set -euo pipefail
+ 
+@@ -79,6 +79,7 @@
+ git fetch -q origin
+ git show origin/main:data/products.json > /tmp/_old_products.json
+ git show origin/main:data/pinterest_content.json > /tmp/_old_pc.json
++git show origin/main:scripts/importers/asin_import_template.json > /tmp/_old_registry.json
+ 
+ # 4a) Master skript kohne qeydleri pozur: onlari origin versiyasina qaytar (yalniz pinterest_content.json)
+ python3 - <<'PYFIX' || fail "kohne qeydlerin berpasi alinmadi"
+@@ -126,8 +127,29 @@
+ PY
+ echo "[4/5] yoxlama OK"
+ 
+-# 5) Isole worktree ile yalniz 6 fayl deploy
+-FILES="data/products.json data/pinterest_content.json data/content/$ID.de.json data/content/$ID.en.json assets/pinterest/$ID-pin.webp assets/products/$ID.webp"
++# 4b) Identity-Registry sinxronu (YALNIZ registry fayli yazilir; products.json-a toxunmur).
++#     Konflikt (ASIN/Hash) olsa sync ozu dayanir. Kohne registry yazilari deyismemelidir.
++[ -f scripts/amazon/sync_registry_all.py ] || fail "sync_registry_all.py yoxdur - evvelce VPS-i main-e yenile (git pull)"
++python3 scripts/amazon/sync_registry_all.py --write > "/tmp/$ID.registry.log" 2>&1 \
++  || fail "registry sync (log: /tmp/$ID.registry.log) - deploy DAYANDIRILDI"
++python3 - "$ID" <<'PYREG' || fail "registry: kohne yazilar deyisib - deploy DAYANDIRILDI"
++import json, sys
++pid = sys.argv[1]
++old = {r["id"]: r for r in json.load(open("/tmp/_old_registry.json", encoding="utf-8"))}
++new = {r["id"]: r for r in json.load(open("scripts/importers/asin_import_template.json", encoding="utf-8"))}
++if set(new) - set(old) != {pid}:
++    sys.exit("yeni registry yazilari: %s" % sorted(set(new) - set(old)))
++if set(old) - set(new):
++    sys.exit("silinen registry yazilari: %s" % sorted(set(old) - set(new)))
++changed = [k for k in old if old[k] != new[k]]
++if changed:
++    sys.exit("deyisen registry yazilari: %s" % changed)
++print("registry OK")
++PYREG
++echo "[4b/5] registry sync OK"
++
++# 5) Isole worktree ile yalniz 7 fayl deploy
++FILES="data/products.json data/pinterest_content.json data/content/$ID.de.json data/content/$ID.en.json assets/pinterest/$ID-pin.webp assets/products/$ID.webp scripts/importers/asin_import_template.json"
+ for f in $FILES; do [ -f "$f" ] || fail "fayl yoxdur: $f"; done
+ rm -rf "$DEPLOY" && git worktree prune
+ git worktree add -q --detach "$DEPLOY" origin/main
+@@ -135,7 +157,7 @@
+ cd "$DEPLOY"
+ git add $FILES
+ N=$(git status --short | wc -l)
+-[ "$N" -eq 6 ] || fail "deploy-da 6 deyil, $N fayl var"
++[ "$N" -eq 7 ] || fail "deploy-da 7 deyil, $N fayl var"
+ git commit -q -m "Add $ID (auto)"
+ git push -q origin HEAD:main
+ echo "[5/5] deploy OK"
+@@ -143,4 +165,6 @@
+ echo "HAZIR: $ID"
+ echo "Sehife: https://daily-deal-finder.com/product.html?id=$ID"
+ echo "Pin sekli: https://daily-deal-finder.com/assets/pinterest/$ID-pin.webp"
+-echo "2 deqiqe sonra yoxla, sonra bota yaz: $ID"
++echo "DIQQET: Yeni mehsul yalniz sizin icazenizle yayimlanir: data/pipeline_approvals.json-a"
++echo "  {\"id\":\"$ID\",\"field\":\"publish\",\"approved_by\":\"<ad>\",\"date\":\"<tarix>\",\"reason\":\"...\"} elave edin."
++echo "Icaze olmadan Netlify build dayanir, kohne versiya canli qalir. Icazeden sonra 2 deqiqe gozleyin, sonra bota yaz: $ID"
