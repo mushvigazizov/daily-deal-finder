@@ -172,5 +172,39 @@ class FrontendCodeTests(unittest.TestCase):
                 json.loads(f.read_text(encoding="utf-8"))
 
 
+class ContentConsistencyTests(unittest.TestCase):
+    def test_every_active_product_has_german_and_english_content(self):
+        for p in products():
+            if p.get("active", True) is not False:
+                for lang in ("de", "en"):
+                    with self.subTest(id=p["id"], lang=lang):
+                        self.assertTrue((ROOT / f"data/content/{p['id']}.{lang}.json").exists())
+
+    def test_content_title_matches_product_brand(self):
+        """Verhindert veraltete Texte eines ersetzten Produkts (z. B. camp-004)."""
+        for p in products():
+            if p.get("active", True) is False:
+                continue
+            brand = (p.get("brand") or "").split()[0].lower()
+            for lang in ("de", "en"):
+                data = json.loads((ROOT / f"data/content/{p['id']}.{lang}.json").read_text(encoding="utf-8"))
+                title = (data.get("title") or data.get("seo_title") or "").lower()
+                if brand and p["id"] != "camp-072":  # Sterillium wird von Bode hergestellt
+                    with self.subTest(id=p["id"], lang=lang):
+                        self.assertIn(brand, title)
+
+    def test_product_page_noindex_and_jsonld_without_price(self):
+        js = (ROOT / "js/products.js").read_text(encoding="utf-8")
+        self.assertIn("noindex, follow", js)
+        self.assertIn("application/ld+json", js)
+        self.assertNotIn("offers", js)
+        self.assertNotIn("aggregateRating", js)
+
+    def test_ai_visual_note_in_both_languages(self):
+        for lang in ("de", "en"):
+            d = json.loads((ROOT / f"data/i18n/{lang}.json").read_text(encoding="utf-8"))
+            self.assertIn("ai_visual_note", d["product"])
+
+
 if __name__ == "__main__":
     unittest.main()

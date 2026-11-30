@@ -535,10 +535,43 @@ function setMetaContent(selector, value) {
 }
 
 
+function setRobotsNoindex() {
+  let meta = document.querySelector('meta[name="robots"]');
+  if (!meta) {
+    meta = document.createElement('meta');
+    meta.setAttribute('name', 'robots');
+    document.head.appendChild(meta);
+  }
+  meta.setAttribute('content', 'noindex, follow');
+}
+
+// Strukturierte Daten (Product) – bewusst OHNE Preis, Bewertung oder Verfügbarkeit
+function setProductJsonLd(product, productUrl, ogImage) {
+  if (!getVerifiedAmazonUrl(product)) return;
+  const old = document.getElementById('product-jsonld');
+  if (old) old.remove();
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.title,
+    description: product.seo_description || product.short_description || '',
+    sku: product.sku || product.id,
+    image: ogImage,
+    url: productUrl
+  };
+  if (product.brand) data.brand = { '@type': 'Brand', name: product.brand };
+  const el = document.createElement('script');
+  el.type = 'application/ld+json';
+  el.id = 'product-jsonld';
+  el.textContent = JSON.stringify(data);
+  document.head.appendChild(el);
+}
+
 function renderProductPage(product) {
-  if (!product) {
+  if (!product || product.active === false) {
     document.getElementById('product-page').innerHTML =
       `<p>${translateUi("common.product_not_found", "Produkt nicht gefunden.")}</p>`;
+    setRobotsNoindex();
     return;
   }
 
@@ -566,6 +599,7 @@ function renderProductPage(product) {
   setMetaContent('meta[property="og:image"]', ogImage);
   setMetaContent('meta[property="og:url"]', productUrl);
   setMetaContent('meta[name="twitter:image"]', ogImage);
+  setProductJsonLd(product, productUrl, ogImage);
 
   // Page render
   document.getElementById('product-page').innerHTML = `
@@ -575,6 +609,7 @@ function renderProductPage(product) {
           ${product.image ? `<img src="/${product.image}" data-full="/${product.image}" alt="${escapeHtml(product.alt_text || product.title)}" class="product-main-image" width="1024" height="1536" decoding="async" fetchpriority="high">` : `<div class="product-placeholder product-placeholder-large">${title}</div>`}
           <span class="ai-visual-badge ai-visual-badge-large">${translateUi("common.ai_visual", "AI Visual")}</span>
         </div>
+        <p class="ai-visual-note">${translateUi("product.ai_visual_note", "Hinweis: Das Bild ist eine KI-Visualisierung und kann vom echten Produkt abweichen. Originalfotos und Details findest du auf Amazon.de.")}</p>
       </section>
 
       <section class="product-info-panel">
